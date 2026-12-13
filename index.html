@@ -1,1717 +1,1291 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0A0D14">
 <title>دوري الدومنة الملكي</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --primary:#0f1f4b;--secondary:#1a3a8a;--gold:#f5c518;
-  --silver:#b8c4d4;--bronze:#c87941;--bg:#080e20;
-  --text:#e8edf8;--muted:#8899bb;--danger:#ff4d6d;
-  --success:#00d68f;--accent:#7c5cfc;
-  --cb:rgba(255,255,255,.04);--cbr:rgba(255,255,255,.08);
-  --shadow:0 20px 60px rgba(0,0,0,.5);
-}
-*{box-sizing:border-box;}
-body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);margin:0;padding-bottom:calc(115px + env(safe-area-inset-bottom));user-select:none;overflow-x:hidden;-webkit-tap-highlight-color:transparent;}
-body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 20% 10%,rgba(26,58,138,.25),transparent 50%),radial-gradient(ellipse at 80% 80%,rgba(124,92,252,.12),transparent 50%);pointer-events:none;z-index:0;}
+:root{--bg:#0A0D14;--panel:#121826;--panel2:#0D121C;--line:#1F2A3D;--text:#F4F6FA;--soft:#C9D1DE;--muted:#8B95A7;--lime:#C6FF3D;--coral:#FF6B7A;--chip:#1B2740;--num:'Barlow Condensed',sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Tajawal',system-ui,sans-serif}
+body{min-height:100vh;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+button,select,input{font-family:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+#app{max-width:480px;margin:0 auto;padding:16px 16px 24px}
+.n{font-family:var(--num);font-weight:800;direction:ltr;display:inline-block}
+.pos{color:var(--lime)}.neg{color:var(--coral)}
+.hidden{display:none!important}
 
-/* HEADER */
-header{background:linear-gradient(160deg,#0f1f4b,#1a3a8a 60%,#0f1f4b);padding:50px 20px 100px;text-align:center;border-radius:0 0 50px 50px;position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6);z-index:1;}
-header::before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:300px;height:300px;background:radial-gradient(circle,rgba(245,197,24,.12),transparent 70%);}
-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(245,197,24,.5),transparent);}
-.hbadge{display:inline-flex;align-items:center;gap:8px;background:rgba(245,197,24,.12);border:1px solid rgba(245,197,24,.3);color:var(--gold);padding:6px 18px;border-radius:30px;font-size:.75rem;font-weight:700;margin-bottom:15px;}
-header h1{margin:0;font-size:2rem;font-weight:900;color:#fff;text-shadow:0 0 40px rgba(245,197,24,.4);}
-header p{margin:8px 0 0;color:rgba(255,255,255,.5);font-size:.85rem;}
+/* app bar */
+.appbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:10px}
+.mark{width:38px;height:38px;border-radius:10px;background:var(--lime);color:#0A0D14;display:grid;place-items:center}
+.brand b{display:block;font-weight:900;font-size:18px;line-height:1.1}
+.brand small{display:block;font-family:var(--num);font-weight:600;font-size:12px;letter-spacing:.14em;color:var(--muted)}
+.tools{display:flex;align-items:center;gap:6px}
+.chip{padding:7px 12px;border-radius:8px;background:var(--chip);font-weight:800;font-size:13px;border:0}
+.chip.mode{background:rgba(198,255,61,.14);color:var(--lime)}
+.icon{width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:var(--muted);display:grid;place-items:center}
+.icon:active{background:var(--panel)}
+.banner{margin-bottom:14px;padding:10px 14px;border-radius:12px;background:rgba(255,107,122,.1);border:1px solid rgba(255,107,122,.35);color:#FFC2C8;font-weight:700;font-size:13px;line-height:1.6}
 
-/* LAYOUT */
-.container{max-width:550px;margin:-70px auto 0;padding:0 15px;position:relative;z-index:10;}
-.card{background:var(--cb);border:1px solid var(--cbr);border-radius:28px;padding:22px;margin-bottom:20px;box-shadow:var(--shadow);backdrop-filter:blur(20px);animation:slideUp .5s ease both;}
-.ct{color:var(--text);margin:0 0 18px;display:flex;align-items:center;justify-content:space-between;font-size:1.1rem;font-weight:900;}
-.ctx{display:flex;align-items:center;gap:10px;}
-.cbadge{font-size:.65rem;background:rgba(245,197,24,.12);color:var(--gold);border:1px solid rgba(245,197,24,.2);padding:4px 12px;border-radius:20px;font-weight:700;}
+/* headings */
+.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.tag{background:var(--lime);color:#0A0D14;padding:3px 10px;border-radius:4px;font-weight:900;font-size:12px}
+.sub{font-weight:500;font-size:13px;color:var(--muted)}
+h1{margin:0 0 4px;font-weight:900;font-size:40px;line-height:1.05}
+h2{margin:0;font-weight:900;font-size:18px}
+.sec{margin-top:26px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px;gap:10px}
+.hint{font-weight:500;font-size:12px;color:var(--muted);line-height:1.7}
+.date{font-weight:500;font-size:15px;color:var(--soft)}
 
-/* QUICK STATS */
-.qs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px;animation:slideUp .5s ease both;}
-.qsc{background:var(--cb);border:1px solid var(--cbr);border-radius:20px;padding:14px 10px;text-align:center;}
-.qsi{font-size:1.4rem;margin-bottom:4px;}
-.qsv{font-size:1.2rem;font-weight:900;color:var(--gold);display:block;}
-.qsl{font-size:.6rem;color:var(--muted);font-weight:600;}
+/* controls */
+.pills{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;margin:12px 0 4px;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-weight:700;font-size:14px;color:var(--soft)}
+.pill[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:#0A0D14;font-weight:900}
+.btn{min-height:52px;border:0;border-radius:14px;font-weight:900;font-size:16px;padding:0 18px;width:100%}
+.btn.primary{background:var(--lime);color:#0A0D14}
+.btn.ghost{background:var(--panel);color:var(--text);border:1px solid var(--line)}
+.btn.danger{background:rgba(255,107,122,.12);color:var(--coral);border:1px solid rgba(255,107,122,.4)}
+.btn.dash{background:transparent;border:2px dashed #34415C;color:var(--lime);display:flex;align-items:center;justify-content:center;gap:8px}
+.btn.sm{min-height:44px;font-size:14px;width:auto}
+.field{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);padding:0 12px;font-size:16px;font-weight:700}
+.field:focus,.btn:focus-visible,.pill:focus-visible,.icon:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 
-/* RANK CHANGE NOTIFICATION */
-.rank-notif{background:linear-gradient(135deg,rgba(0,214,143,.12),rgba(0,214,143,.06));border:1px solid rgba(0,214,143,.25);border-radius:18px;padding:14px 18px;margin-bottom:16px;display:flex;align-items:center;gap:12px;animation:slideUp .4s ease;}
-.rank-notif.down{background:linear-gradient(135deg,rgba(255,77,109,.1),rgba(255,77,109,.05));border-color:rgba(255,77,109,.2);}
+/* avatar */
+.av{--s:36px;position:relative;display:inline-block;flex:none;width:var(--s);height:var(--s);border-radius:50%;background:var(--chip);overflow:hidden;vertical-align:middle}
+.av::before{content:"";position:absolute;left:50%;top:20%;width:38%;height:38%;margin-left:-19%;border-radius:50%;background:#8B95A7}
+.av::after{content:"";position:absolute;left:50%;top:64%;width:70%;height:70%;margin-left:-35%;border-radius:50%;background:#8B95A7}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;background:var(--chip)}
+.pair{display:inline-flex;flex:none}
+.pair .av{box-shadow:0 0 0 2px var(--panel)}
+.pair .av+.av{margin-inline-start:-10px}
 
-/* FILTER TABS */
-.ftabs{display:flex;gap:8px;margin-bottom:16px;overflow-x:auto;padding-bottom:4px;}
-.ftabs::-webkit-scrollbar{display:none;}
-.ftab{padding:7px 16px;border-radius:15px;font-size:.75rem;font-weight:700;cursor:pointer;border:1px solid var(--cbr);background:var(--cb);color:var(--muted);white-space:nowrap;transition:.2s;font-family:'Cairo';}
-.ftab.active{background:rgba(245,197,24,.15);border-color:rgba(245,197,24,.4);color:var(--gold);}
+/* cards */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.row{display:flex;align-items:center;gap:12px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;width:100%;text-align:inherit}
+button.row{font:inherit}
+.row .grow{flex:1;min-width:0}
+.row .name{font-weight:800;font-size:17px}
+.row .meta{font-weight:500;font-size:12px;color:var(--muted);margin-top:2px}
+.rank{width:28px;text-align:center;font-family:var(--num);font-weight:800;font-size:26px;color:var(--muted);direction:ltr}
+.net{font-family:var(--num);font-weight:800;font-size:32px;direction:ltr}
+.bar{height:4px;border-radius:2px;background:var(--line);margin-top:6px}
+.bar>i{display:block;height:4px;border-radius:2px;background:var(--lime)}
+.bar>i.low{background:var(--coral)}
+.list{display:flex;flex-direction:column;gap:10px}
+.empty{padding:22px;border:2px dashed #34415C;border-radius:14px;text-align:center;color:var(--muted);font-weight:700;font-size:14px;line-height:1.8}
+.tagsm{display:inline-block;padding:2px 8px;border-radius:4px;font-weight:900;font-size:11px;background:var(--lime);color:#0A0D14;margin-inline-start:8px;vertical-align:middle}
+.tagsm.bad{background:var(--coral)}
 
-/* PODIUM */
-.podium{display:flex;justify-content:center;align-items:flex-end;gap:12px;height:240px;}
-.podp{display:flex;flex-direction:column;align-items:center;width:32%;cursor:pointer;}
-.pcrown{font-size:1.3rem;margin-bottom:4px;filter:drop-shadow(0 0 8px rgba(245,197,24,.8));animation:crownB 2s ease-in-out infinite;}
-@keyframes crownB{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-.pavw{position:relative;margin-bottom:-18px;z-index:5;}
-.pav{width:68px;height:68px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.15);box-shadow:0 8px 25px rgba(0,0,0,.4);}
-.podp:active .pav{transform:scale(.92);}
-.pr1{border-color:var(--gold);box-shadow:0 0 20px rgba(245,197,24,.4);}
-.pr2{border-color:var(--silver);}
-.pr3{border-color:var(--bronze);}
-.pglow{position:absolute;inset:-5px;border-radius:50%;animation:pgA 2.5s ease-in-out infinite;}
-.gg{background:radial-gradient(circle,rgba(245,197,24,.2),transparent 70%);}
-.gs{background:radial-gradient(circle,rgba(184,196,212,.15),transparent 70%);}
-.gb{background:radial-gradient(circle,rgba(200,121,65,.15),transparent 70%);}
-@keyframes pgA{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.1)}}
-.pbase{width:100%;border-radius:16px 16px 8px 8px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:14px;color:#fff;font-weight:900;position:relative;overflow:hidden;}
-.pbase::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);}
-.pb1{height:140px;background:linear-gradient(180deg,#c9a227,#8b6914);box-shadow:0 -5px 25px rgba(245,197,24,.3);z-index:3;}
-.pb2{height:108px;background:linear-gradient(180deg,#8899aa,#556677);z-index:2;}
-.pb3{height:85px;background:linear-gradient(180deg,#a05a2c,#6b3a1a);z-index:1;}
-.pscore{font-size:1.1rem;font-weight:900;}
-.pname{font-size:.6rem;opacity:.75;margin-top:2px;}
-.pnum{font-size:1.4rem;opacity:.3;}
+/* leader */
+.leader{display:flex;align-items:stretch;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#17233D,#0F1626);border:1px solid #24324D;margin-top:14px;width:100%;text-align:inherit}
+.leader::before{content:"";width:6px;background:var(--lime);flex:none}
+.leader .in{flex:1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 16px}
+.leader .pl{display:flex;align-items:center;gap:10px;margin-top:6px}
+.leader .nm{font-weight:900;font-size:32px;line-height:1.1}
+.leader .big{font-family:var(--num);font-weight:800;font-size:72px;line-height:1;direction:ltr;color:var(--lime);text-align:center}
+.crown{display:flex;align-items:center;gap:8px}
+.crown .n{font-size:44px;color:var(--lime);line-height:1}
+.crown span.t{background:rgba(198,255,61,.14);color:var(--lime);padding:3px 10px;border-radius:4px;font-weight:800;font-size:12px}
 
-/* LEADERBOARD */
-.lrow{display:flex;align-items:center;padding:14px 16px;background:rgba(255,255,255,.03);border:1px solid var(--cbr);border-radius:18px;margin-bottom:10px;cursor:pointer;transition:.25s;}
-.lrow:active{transform:scale(.97);background:rgba(255,255,255,.06);}
-.lrow.r1{border-color:rgba(245,197,24,.25);background:rgba(245,197,24,.05);}
-.lrow.r2{border-color:rgba(184,196,212,.2);}
-.lrow.r3{border-color:rgba(200,121,65,.2);}
-.lrb{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.9rem;flex-shrink:0;}
-.rb1{background:rgba(245,197,24,.15);color:var(--gold);}
-.rb2{background:rgba(184,196,212,.1);color:var(--silver);}
-.rb3{background:rgba(200,121,65,.12);color:var(--bronze);}
-.rbo{background:rgba(255,255,255,.05);color:var(--muted);}
-.limg{width:44px;height:44px;border-radius:50%;object-fit:cover;margin:0 12px;border:2px solid rgba(255,255,255,.08);}
-.linf{flex:1;}
-.lname{font-weight:700;color:var(--text);font-size:.9rem;}
-.lsub{font-size:.65rem;color:var(--muted);margin-top:2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
-.lsw{display:flex;flex-direction:column;align-items:flex-end;gap:4px;}
-.lsc{background:rgba(26,58,138,.4);border:1px solid rgba(255,255,255,.08);color:var(--gold);padding:6px 14px;border-radius:12px;font-weight:900;font-size:1rem;}
-.lwr{font-size:.6rem;color:var(--muted);}
-.rank-chg{font-size:.6rem;font-weight:900;}
-.chg-up{color:var(--success);}
-.chg-dn{color:var(--danger);}
-.chg-eq{color:var(--muted);}
+/* scorebug match card */
+.mcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.mhead{display:flex;align-items:center;justify-content:space-between;padding:0 4px 0 6px;height:44px;border-bottom:1px solid var(--line);padding-inline-start:14px}
+.mhead span.t{font-weight:700;font-size:12px;letter-spacing:.04em;color:var(--muted)}
+.side{display:flex;align-items:center;gap:12px;padding:12px 14px;border-inline-start:4px solid transparent}
+.side.win{background:rgba(198,255,61,.08);border-inline-start-color:var(--lime)}
+.side .who{flex:1;display:flex;align-items:center;gap:10px;min-width:0}
+.side .names{font-weight:700;font-size:17px;color:var(--soft)}
+.side.win .names{font-weight:800;color:var(--text)}
+.side .score{font-size:36px;line-height:1;color:var(--muted);min-width:44px;text-align:center}
+.side.win .score{color:var(--lime)}
 
-/* RANK SYSTEM */
-.rnk{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:8px;font-size:.6rem;font-weight:900;}
-.rk-bronze{background:rgba(200,121,65,.15);color:#c87941;border:1px solid rgba(200,121,65,.3);}
-.rk-silver{background:rgba(184,196,212,.12);color:#b8c4d4;border:1px solid rgba(184,196,212,.3);}
-.rk-gold{background:rgba(245,197,24,.12);color:var(--gold);border:1px solid rgba(245,197,24,.3);}
-.rk-diamond{background:rgba(124,92,252,.12);color:#9b6ef3;border:1px solid rgba(124,92,252,.3);}
-.rk-legend{background:rgba(255,77,109,.12);color:#ff4d6d;border:1px solid rgba(255,77,109,.3);}
+/* table */
+.tbl{overflow:hidden;border-radius:14px;border:1px solid var(--line);background:var(--panel)}
+.tr{display:grid;grid-template-columns:1fr 52px 52px 62px;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}
+.tr.h{background:var(--panel2);border-top:0;font-weight:700;font-size:12px;color:var(--muted)}
+.tr .c{text-align:center}
+.tr .nm{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px}
+.tr .n{font-size:22px}
+.check{display:flex;align-items:center;gap:12px;padding:14px;border-top:1px solid var(--line);background:rgba(198,255,61,.06)}
+.check .ok{flex:none;width:30px;height:30px;border-radius:50%;background:var(--lime);color:#0A0D14;display:grid;place-items:center}
 
-/* STREAK */
-.sbg{display:inline-flex;align-items:center;gap:3px;background:rgba(255,77,109,.1);border:1px solid rgba(255,77,109,.25);color:var(--danger);padding:2px 7px;border-radius:8px;font-size:.58rem;font-weight:900;}
-.sbg.win{background:rgba(0,214,143,.1);border-color:rgba(0,214,143,.25);color:var(--success);}
+/* chips attendees */
+.att{display:flex;flex-wrap:wrap;gap:8px}
+.attb{display:flex;align-items:center;gap:8px;min-height:44px;padding:5px 14px 5px 6px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-weight:700;font-size:15px}
+.attb[aria-pressed="true"]{border-color:var(--lime);background:rgba(198,255,61,.1)}
 
-/* ARCHIVE */
-.adw{margin-bottom:20px;}
-.adb{font-size:.72rem;font-weight:900;color:var(--gold);background:rgba(245,197,24,.08);border:1px solid rgba(245,197,24,.15);padding:5px 14px;border-radius:12px;display:inline-block;margin-bottom:10px;}
-.mc{background:rgba(255,255,255,.03);border:1px solid var(--cbr);border-radius:14px;padding:11px 14px;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:.2s;}
-.mc:active{transform:scale(.97);}
-.mpi{display:flex;align-items:center;gap:10px;}
-.mst{font-family:monospace;font-weight:bold;font-size:.85rem;padding:4px 10px;border-radius:8px;}
-.sw{background:rgba(0,214,143,.1);color:var(--success);border:1px solid rgba(0,214,143,.2);}
-.sl{background:rgba(255,77,109,.08);color:var(--danger);border:1px solid rgba(255,77,109,.15);}
+/* hero */
+.hero{display:flex;flex-direction:column;gap:18px;padding:20px;border-radius:18px;background:linear-gradient(135deg,#17233D,#0F1626);border:1px solid #24324D}
+.hero .top{display:flex;align-items:center;gap:16px}
+.hero .top .av{--s:84px;box-shadow:0 0 0 3px var(--lime)}
+.hero .nm{font-weight:900;font-size:42px;line-height:1}
+.tiles{display:flex;gap:10px}
+.tile{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 4px;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}
+.tile .n{font-size:44px;line-height:1}
+.tile span.l{font-weight:700;font-size:12px;color:var(--muted)}
+.tile.hl{background:rgba(198,255,61,.08);border-color:rgba(198,255,61,.3)}
+.wr{display:flex;justify-content:space-between;font-weight:700;font-size:13px;color:var(--soft);margin-bottom:6px}
+.wr+.bar{height:6px;margin:0}.wr+.bar>i{height:6px}
 
-/* MODAL */
-.mo{position:fixed;inset:0;background:rgba(5,10,25,.92);backdrop-filter:blur(20px);z-index:2000;display:flex;justify-content:center;align-items:center;opacity:0;pointer-events:none;transition:.35s;}
-.mo.active{opacity:1;pointer-events:all;}
-.mb{background:#0d1830;border:1px solid rgba(255,255,255,.08);width:90%;max-width:440px;border-radius:35px;overflow:hidden;transform:translateY(60px) scale(.95);transition:.4s cubic-bezier(.34,1.56,.64,1);box-shadow:0 30px 80px rgba(0,0,0,.7);max-height:90vh;overflow-y:auto;}
-.mo.active .mb{transform:translateY(0) scale(1);}
+/* highlights duos */
+.hl2{display:flex;gap:10px}
+.hlc{flex:1;display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:16px;border:1px solid #24324D;background:linear-gradient(135deg,#17233D,#0F1626);border-top:4px solid var(--lime)}
+.hlc.bad{background:linear-gradient(135deg,#2A1A24,#140F18);border-color:#3A2430;border-top-color:var(--coral)}
+.hlc .lab{align-self:flex-start;background:var(--lime);color:#0A0D14;padding:2px 8px;border-radius:4px;font-weight:900;font-size:11px}
+.hlc.bad .lab{background:var(--coral)}
+.hlc .nm{font-weight:800;font-size:17px;line-height:1.3}
+.hlc .big{font-family:var(--num);font-weight:800;font-size:46px;line-height:1;direction:ltr;color:var(--lime)}
+.hlc.bad .big{color:var(--coral)}
+.hlc .pair .av{box-shadow:0 0 0 2px #17233D}
 
-/* PROFILE */
-.phdr{background:linear-gradient(145deg,#0f1f4b,#1a3a8a);padding:35px 20px 28px;text-align:center;color:#fff;position:relative;}
-.phdr::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(245,197,24,.4),transparent);}
-.paf{width:95px;height:95px;border-radius:50%;border:4px solid rgba(245,197,24,.4);margin:0 auto 12px;overflow:hidden;box-shadow:0 0 30px rgba(245,197,24,.2);}
-.paf img{width:100%;height:100%;object-fit:cover;}
-.sgp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:16px;}
-.sb2{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);padding:12px 5px;border-radius:14px;text-align:center;}
-.sb2 .val{display:block;font-size:1.2rem;font-weight:900;color:var(--gold);}
-.sb2 .lbl{font-size:.58rem;color:var(--muted);font-weight:700;}
-.pbb2{background:rgba(245,197,24,.06);border:1px solid rgba(245,197,24,.15);padding:12px;margin:0 16px 10px;border-radius:16px;display:flex;align-items:center;gap:10px;}
-.pbw{margin-bottom:8px;}
-.pbl{display:flex;justify-content:space-between;font-size:.68rem;color:var(--muted);margin-bottom:4px;}
-.pbbg{height:5px;background:rgba(255,255,255,.06);border-radius:10px;overflow:hidden;}
-.pbf{height:100%;border-radius:10px;transition:width .8s ease;}
+/* log item */
+.log{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-inline-start:4px solid var(--lime);border-radius:14px;background:rgba(198,255,61,.08)}
+.log.lost{border-inline-start-color:var(--coral);background:rgba(255,107,122,.08)}
+.log .grow{flex:1}
+.log .s{font-family:var(--num);font-weight:800;font-size:30px;line-height:1;direction:ltr}
 
-/* HEATMAP */
-.heatmap-wrap{padding:0 16px 16px;}
-.heatmap-title{font-size:.7rem;color:var(--muted);font-weight:700;margin-bottom:10px;}
-.heatmap-grid{display:flex;gap:3px;overflow-x:auto;padding-bottom:6px;}
-.heatmap-grid::-webkit-scrollbar{height:3px;}
-.heatmap-grid::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:2px;}
-.hm-week{display:flex;flex-direction:column;gap:3px;}
-.hm-cell{width:11px;height:11px;border-radius:2px;cursor:pointer;transition:.15s;}
-.hm-cell:hover{transform:scale(1.4);}
-.hm-empty{background:rgba(255,255,255,.05);}
-.hm-l1{background:#1a4731;}
-.hm-l2{background:#1e6b47;}
-.hm-l3{background:#25a366;}
-.hm-l4{background:#00d68f;}
-.hm-month-labels{display:flex;gap:3px;padding-bottom:4px;font-size:.55rem;color:var(--muted);}
+/* nav */
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--panel2);border-top:1px solid var(--line);padding:8px 8px calc(14px + env(safe-area-inset-bottom));z-index:20}
+.nav .in{max-width:480px;margin:0 auto;display:flex;gap:4px}
+.nav a{flex:1;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:12px;color:var(--muted);font-weight:700;font-size:12px}
+.nav a[aria-current="page"]{background:rgba(198,255,61,.1);color:var(--lime);font-weight:800}
 
-/* MONTHLY BAR CHART */
-.bar-chart{padding:0 16px 16px;}
-.bar-chart-title{font-size:.7rem;color:var(--muted);font-weight:700;margin-bottom:12px;}
-.bars{display:flex;align-items:flex-end;gap:5px;height:80px;}
-.bar-col{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;}
-.bar-body{width:100%;border-radius:4px 4px 0 0;min-height:4px;transition:height .6s ease;}
-.bar-pos{background:linear-gradient(180deg,#00d68f,#00b377);}
-.bar-neg{background:linear-gradient(180deg,#ff4d6d,#cc1f3a);}
-.bar-zero{background:rgba(255,255,255,.1);}
-.bar-lbl{font-size:.5rem;color:var(--muted);white-space:nowrap;}
-.bar-val{font-size:.5rem;font-weight:900;}
+/* sheet + toast */
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.62);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+.sheet .body{width:100%;max-width:480px;max-height:92vh;overflow:auto;background:var(--panel);border-radius:22px 22px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));border-top:1px solid #24324D}
+.sheet h2{margin-bottom:14px}
+.lbl{font-weight:800;font-size:13px;color:var(--soft);margin:14px 0 8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stepper{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:10px}
+.stepper button{width:56px;height:56px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);font-size:28px;font-weight:800;color:var(--lime)}
+.stepper output{font-family:var(--num);font-weight:800;font-size:56px;min-width:70px;text-align:center;direction:ltr}
+.team{padding:14px;border:1px solid var(--line);border-radius:14px;margin-top:12px;background:var(--panel2)}
+.vs{text-align:center;font-family:var(--num);font-weight:800;color:var(--muted);margin-top:12px;letter-spacing:.2em}
+.acts{display:flex;gap:10px;margin-top:18px}
+.seg{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}
+.seg button{flex:1;min-height:44px;border:0;border-radius:9px;background:transparent;font-weight:700;font-size:14px;color:var(--soft)}
+.seg button[aria-pressed="true"]{background:var(--lime);color:#0A0D14;font-weight:900}
+.group{padding:14px 0;border-top:1px solid var(--line)}
+.champ{text-align:center;padding:8px 0}
+.champ .av{--s:110px;box-shadow:0 0 0 4px var(--lime),0 0 40px rgba(198,255,61,.4);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 4px var(--lime),0 0 70px rgba(198,255,61,.7)}}
+#toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(10px);background:#0D1830;border:1px solid var(--lime);color:var(--lime);padding:12px 20px;border-radius:14px;font-weight:800;font-size:14px;z-index:60;opacity:0;transition:.25s;pointer-events:none;max-width:88vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#toast.err{border-color:var(--coral);color:var(--coral)}
+.loading{padding:60px 0;text-align:center;color:var(--muted);font-weight:700}
 
-/* HEAD TO HEAD */
-.h2h-wrap{margin-top:14px;}
-.h2h-title{font-size:.75rem;color:var(--muted);font-weight:700;margin-bottom:10px;}
-.h2h-match{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.02);border:1px solid var(--cbr);border-radius:12px;padding:9px 14px;margin-bottom:6px;}
-.h2h-winner{font-size:.75rem;font-weight:900;color:var(--success);}
-.h2h-loser{font-size:.75rem;color:var(--muted);}
-.h2h-date{font-size:.6rem;color:var(--muted);}
+/* podium */
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:22px 0 6px;direction:ltr}
+.pod{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0;background:none;border:0;padding:0;color:inherit;direction:rtl}
+.pod .who{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;padding:0 2px}
+.pod .crownI{color:var(--lime);height:26px;display:grid;place-items:end center;filter:drop-shadow(0 0 10px rgba(198,255,61,.6))}
+.pod .av{--s:76px;box-shadow:0 0 0 3px var(--ring,#C9D1DE)}
+.pod.p1 .av{--s:104px;box-shadow:0 0 0 4px var(--lime),0 0 44px rgba(198,255,61,.35);animation:glow 2.4s ease-in-out infinite}
+.pod .nm{font-weight:900;font-size:17px;line-height:1.15;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod.p1 .nm{font-size:21px}
+.pod .st{font-size:12px;font-weight:600;color:var(--muted);text-align:center}
+.pod .block{width:100%;margin-top:10px;border-radius:14px 14px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;padding-top:10px;background:linear-gradient(180deg,var(--c1),var(--c2));border:1px solid var(--cb);border-bottom:0}
+.pod .block .rk{font-family:var(--num);font-weight:800;font-size:46px;line-height:1;color:var(--rc)}
+.pod .block .nt{font-family:var(--num);font-weight:800;font-size:26px;line-height:1;direction:ltr}
+.pod.p1{--ring:var(--lime);--c1:#22331A;--c2:#121C12;--cb:rgba(198,255,61,.45);--rc:var(--lime)}
+.pod.p1 .block{height:150px}
+.pod.p2{--ring:#C9D1DE;--c1:#1E2A42;--c2:#111827;--cb:#2C3C5C;--rc:#C9D1DE}
+.pod.p2 .block{height:112px}
+.pod.p3{--ring:#E0A15A;--c1:#2B2230;--c2:#15121C;--cb:#3E3040;--rc:#E0A15A}
+.pod.p3 .block{height:88px}
+.floor{height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--lime),transparent);opacity:.5;margin-bottom:22px}
+@keyframes glow{50%{box-shadow:0 0 0 4px var(--lime),0 0 70px rgba(198,255,61,.55)}}
+.row.sm{padding:10px 12px}.row.sm .name{font-size:16px}
 
-/* TV */
-#tv{display:none;position:fixed;inset:0;background:#050b1a;z-index:9999;flex-direction:column;align-items:center;justify-content:center;padding:30px;overflow-y:auto;}
-#tv.show{display:flex;}
-.tvt{font-size:2.5rem;font-weight:900;color:var(--gold);margin-bottom:30px;text-align:center;text-shadow:0 0 40px rgba(245,197,24,.5);}
-.tvr{display:flex;align-items:center;gap:25px;width:100%;max-width:860px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:25px;padding:18px 25px;margin-bottom:12px;}
-.tvrank{font-size:2.2rem;font-weight:900;width:55px;color:var(--muted);}
-.tvimg{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.1);}
-.tvname{flex:1;font-size:1.8rem;font-weight:900;color:var(--text);}
-.tvsc{font-size:2.2rem;font-weight:900;color:var(--gold);}
-.tvcl{position:fixed;top:16px;left:16px;background:rgba(255,255,255,.1);border:none;color:#fff;font-size:1.3rem;width:44px;height:44px;border-radius:50%;cursor:pointer;font-family:'Cairo';z-index:10000;}
+/* stats */
+.kpis{display:flex;gap:8px;margin-top:14px}
+.kpi{flex:1;padding:12px 6px;text-align:center;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.kpi .n{font-size:36px;line-height:1;color:var(--lime)}.kpi span.l{display:block;font-weight:700;font-size:12px;color:var(--muted);margin-top:2px}
+.awards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.aw{padding:14px;border-radius:16px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px;text-align:inherit;width:100%}
+.aw .lab{font-weight:800;font-size:12px;color:var(--muted)}
+.aw .who{display:flex;align-items:center;gap:8px;font-weight:900;font-size:17px;min-width:0}
+.aw .v{font-family:var(--num);font-weight:800;font-size:34px;line-height:1;direction:ltr;color:var(--lime)}
+.aw .v small{font-size:14px;color:var(--muted);font-weight:700;margin-inline-start:6px}
 
-/* CONFETTI */
-.cpx{position:fixed;width:9px;height:9px;border-radius:2px;animation:cfall linear forwards;pointer-events:none;z-index:9998;}
-@keyframes cfall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+/* draw */
+.board{margin-top:14px;display:flex;flex-direction:column;gap:0}
+.tcard{padding:18px 14px;border-radius:18px;background:linear-gradient(135deg,#17233D,#0F1626);border:1px solid #24324D;display:flex;align-items:center;gap:14px}
+.tcard.b{background:linear-gradient(135deg,#2A1D2B,#140F18);border-color:#3A2A3C}
+.tcard .pair .av{--s:62px;box-shadow:0 0 0 3px #17233D}
+.tcard.b .pair .av{box-shadow:0 0 0 3px #1A1220}
+.tcard .tn{font-weight:900;font-size:22px;line-height:1.25}
+.tcard .tl{font-weight:800;font-size:12px;color:var(--lime);letter-spacing:.04em}
+.tcard.b .tl{color:var(--coral)}
+.vsb{align-self:center;margin:-10px 0;z-index:2;width:46px;height:46px;border-radius:50%;background:var(--bg);border:2px solid var(--line);display:grid;place-items:center;font-family:var(--num);font-weight:800;font-size:18px;color:var(--soft)}
+.slotline{display:flex;align-items:center;gap:10px;min-height:46px}
+.slot{display:inline-block;min-width:110px;transition:.2s}
+.spinning .tn .slot{color:var(--muted);filter:blur(1.2px)}
+.lockpop{animation:pop .35s ease-out}
+@keyframes pop{0%{transform:scale(.8);opacity:.2}60%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.restbar{margin-top:12px;padding:12px 14px;border-radius:14px;border:1px dashed #34415C;display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--soft);font-weight:700;font-size:14px}
+.rnd{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.rnd .grow{flex:1;min-width:0}.rnd .t{font-weight:800;font-size:15px}.rnd .m{font-size:12px;color:var(--muted);margin-top:2px}
+.rnd.done{border-inline-start:4px solid var(--lime)}
+.bigdraw{min-height:68px;font-size:20px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:10px}
+.bigdraw:disabled{opacity:.45}
 
-/* HONOR */
-.hg{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-.hcv{background:rgba(255,255,255,.03);border:1px solid var(--cbr);border-radius:22px;padding:14px;text-align:center;transition:.3s;cursor:pointer;}
-.hcv:active{transform:scale(.95);}
-.bic{width:48px;height:48px;background:rgba(245,197,24,.08);border:1px solid rgba(245,197,24,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;font-size:1.4rem;}
-.hti{font-size:.78rem;font-weight:900;color:var(--text);display:block;}
-.hde{font-size:.62rem;color:var(--muted);}
-.hpi{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid rgba(245,197,24,.3);margin-top:8px;}
+/* admin */
+.hero-a{display:flex;align-items:center;gap:10px}
+.seg.scroll{overflow-x:auto;scrollbar-width:none}.seg.scroll button{flex:1 0 auto;padding:0 14px;white-space:nowrap}
+.pform .field{margin-bottom:10px}
+.prev{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.prev .av{--s:84px}
+.filebtn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font-weight:800;font-size:14px}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.stat{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font-weight:700;font-size:14px}
+.stat+.stat{margin-top:8px}.stat .d{width:10px;height:10px;border-radius:50%;background:var(--muted);flex:none}
+.stat.ok .d{background:var(--lime)}.stat.bad .d{background:var(--coral)}.stat .grow{flex:1}
+textarea.field{min-height:150px;padding:10px 12px;direction:ltr;text-align:left;font-family:ui-monospace,monospace;font-size:13px;font-weight:500;line-height:1.6}
+@media (prefers-reduced-motion:reduce){.pod.p1 .av,.champ .av{animation:none}.lockpop{animation:none}}
 
-/* DRAW */
-.dg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:15px;}
-.di{background:rgba(255,255,255,.04);border:1px solid var(--cbr);padding:12px;border-radius:16px;text-align:center;cursor:pointer;font-weight:700;transition:.2s;font-size:.85rem;color:var(--text);}
-.di.sel{background:rgba(26,58,138,.4);border-color:rgba(245,197,24,.4);color:var(--gold);}
+/* podium v2 */
+.stage{position:relative;margin-top:8px;padding-top:6px}
+.beam{position:absolute;left:50%;top:-6px;width:300px;height:430px;transform:translateX(-50%);background:linear-gradient(180deg,rgba(198,255,61,.26),rgba(198,255,61,.05) 70%,rgba(198,255,61,0));clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);pointer-events:none}
+.halo{position:absolute;left:50%;top:40px;width:340px;height:340px;transform:translateX(-50%);background:radial-gradient(circle,rgba(198,255,61,.18),rgba(198,255,61,0) 65%);pointer-events:none}
+.spk{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--lime);opacity:0;animation:tw 3.2s ease-in-out infinite;box-shadow:0 0 8px var(--lime)}
+@keyframes tw{0%,100%{opacity:0;transform:translateY(8px) scale(.6)}50%{opacity:.9;transform:translateY(-10px) scale(1)}}
+.stage .podium{position:relative;z-index:1}
+.avw{position:relative;display:inline-block}
+.medal{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);min-width:30px;height:30px;border-radius:15px;display:grid;place-items:center;font-family:var(--num);font-weight:800;font-size:18px;color:#0A0D14;background:var(--ring,#C9D1DE);border:3px solid var(--bg);padding:0 6px}
+.pod.p1 .medal{min-width:36px;height:36px;border-radius:18px;font-size:22px;bottom:-12px}
+.pod .crownI{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.pod .who{gap:12px}
+.pod .block{position:relative;overflow:hidden;box-shadow:inset 0 2px 0 rgba(255,255,255,.22),inset 0 0 40px rgba(255,255,255,.03)}
+.pod .block::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 10px,transparent 10px 22px)}
+.pod .block::after{content:"";position:absolute;left:0;right:0;top:0;height:44%;background:linear-gradient(180deg,rgba(255,255,255,.10),transparent)}
+.pod .block>*{position:relative;z-index:1}
+.pod .nt{padding:2px 12px;border-radius:999px;background:rgba(0,0,0,.28);font-size:24px!important}
+.pod.p1 .nm{background:linear-gradient(90deg,#F4F6FA,var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
+details.nt-d{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+details.nt-d summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer}
+details.nt-d summary::-webkit-details-marker{display:none}
+details.nt-d[open] summary{border-bottom:1px solid var(--line);background:var(--panel2)}
+details.nt-d .chev{transition:.2s;color:var(--muted)}details.nt-d[open] .chev{transform:rotate(90deg)}
+.aw .sb{font-size:12px;color:var(--muted);font-weight:600;margin-top:-4px}
+.rr{margin-top:12px}.rr h3{margin:0 0 8px;font-size:14px;font-weight:800;color:var(--muted)}
+.mrow{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--line);margin-bottom:8px}
+.mrow.done{border-inline-start:4px solid var(--lime)}
+.mrow .grow{flex:1;min-width:0;font-weight:800;font-size:15px;line-height:1.5}.mrow .grow small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
+.tgrid{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.tcard.t{background:linear-gradient(135deg,#17233D,#0F1626)}
+.tnum{width:34px;height:34px;border-radius:10px;background:var(--lime);color:#0A0D14;display:grid;place-items:center;font-family:var(--num);font-weight:800;font-size:22px;flex:none}
+.reslt{margin-top:12px;text-align:center;font-weight:800;font-size:15px;color:var(--lime);min-height:24px}
 
-/* DRAW THEATER */
-#drawTheater{display:none;position:fixed;inset:0;background:radial-gradient(ellipse at 50% 0%,#132a63,#050b1a 65%);z-index:9999;flex-direction:column;align-items:center;padding:26px 16px calc(26px + env(safe-area-inset-bottom));overflow-y:auto;}
-#drawTheater.show{display:flex;}
-.dt-top{width:100%;max-width:520px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
-.dt-close{background:rgba(255,255,255,.08);border:none;color:#fff;font-size:1.2rem;width:40px;height:40px;border-radius:50%;cursor:pointer;font-family:'Cairo';}
-.dt-sound{background:rgba(245,197,24,.12);border:1px solid rgba(245,197,24,.3);color:var(--gold);font-size:1rem;width:40px;height:40px;border-radius:50%;cursor:pointer;font-family:'Cairo';}
-.dt-title{font-size:1.3rem;font-weight:900;color:var(--gold);text-align:center;margin:6px 0 4px;text-shadow:0 0 30px rgba(245,197,24,.5);}
-.dt-sub{font-size:.75rem;color:var(--muted);text-align:center;margin-bottom:16px;}
-.dt-progress{display:flex;gap:6px;justify-content:center;margin-bottom:18px;flex-wrap:wrap;max-width:520px;}
-.dt-dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.15);transition:.3s;}
-.dt-dot.done{background:var(--success);}
-.dt-dot.active{background:var(--gold);transform:scale(1.4);box-shadow:0 0 10px rgba(245,197,24,.7);}
-.dt-stage{width:100%;max-width:520px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:340px;}
-
-.dt-shuffle{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:420px;}
-.dt-chip{width:56px;height:56px;border-radius:50%;overflow:hidden;border:2px solid rgba(245,197,24,.5);box-shadow:0 0 18px rgba(245,197,24,.25);animation:dtShuffle .55s ease-in-out infinite;}
-.dt-chip img{width:100%;height:100%;object-fit:cover;}
-.dt-chip:nth-child(2n){animation-delay:.08s;}
-.dt-chip:nth-child(3n){animation-delay:.16s;}
-.dt-chip:nth-child(4n){animation-delay:.24s;}
-@keyframes dtShuffle{0%,100%{transform:translateY(0) rotate(0deg);}25%{transform:translateY(-14px) rotate(-6deg);}50%{transform:translateY(2px) rotate(4deg);}75%{transform:translateY(-8px) rotate(-3deg);}}
-.dt-shuffle-lbl{margin-top:22px;font-size:.85rem;color:var(--muted);font-weight:700;letter-spacing:.5px;}
-
-.dt-matchno{font-size:.7rem;color:var(--muted);font-weight:900;letter-spacing:2px;margin-bottom:14px;text-transform:uppercase;}
-.dt-arena{display:flex;align-items:center;justify-content:center;gap:18px;perspective:1200px;width:100%;}
-.dt-card{width:130px;height:170px;position:relative;}
-.dt-card-inner{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.34,1.56,.64,1);transform-style:preserve-3d;}
-.dt-card.flipped .dt-card-inner{transform:rotateY(180deg);}
-.dt-face{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;}
-.dt-back{background:linear-gradient(160deg,#1a3a8a,#0f1f4b);border:2px solid rgba(245,197,24,.35);box-shadow:0 15px 40px rgba(0,0,0,.5);}
-.dt-back-mark{font-size:2.2rem;opacity:.55;animation:dtPulse 1.1s ease-in-out infinite;}
-@keyframes dtPulse{0%,100%{opacity:.35;transform:scale(1);}50%{opacity:.75;transform:scale(1.12);}}
-.dt-front{background:linear-gradient(160deg,#12235a,#1a3a8a);border:2px solid var(--gold);box-shadow:0 0 30px rgba(245,197,24,.4);transform:rotateY(180deg);padding:10px;text-align:center;}
-.dt-front img{width:62px;height:62px;border-radius:50%;object-fit:cover;border:2px solid rgba(245,197,24,.6);margin-bottom:8px;}
-.dt-front .dtn{font-size:.8rem;font-weight:900;color:#fff;line-height:1.2;}
-.dt-front .dtr{font-size:.58rem;color:var(--gold);margin-top:4px;font-weight:700;}
-.dt-vs{font-size:1.4rem;font-weight:900;color:var(--gold);text-shadow:0 0 15px rgba(245,197,24,.6);}
-.dt-bye .dt-front{background:linear-gradient(160deg,#2a2a3a,#1a1a28);border-color:rgba(255,255,255,.2);}
-.dt-meet{margin-top:16px;font-size:.68rem;color:var(--muted);text-align:center;min-height:18px;opacity:0;transition:opacity .4s ease .6s;}
-.dt-card.flipped ~ .dt-meet, .dt-arena.revealed + .dt-meet{opacity:1;}
-
-.dt-nextbtn{margin-top:26px;padding:13px 34px;border:none;border-radius:16px;background:linear-gradient(135deg,var(--secondary),var(--primary));color:#fff;font-weight:900;font-family:'Cairo';font-size:.9rem;cursor:pointer;box-shadow:0 8px 25px rgba(26,58,138,.4);}
-.dt-nextbtn:active{transform:scale(.96);}
-.dt-skip{margin-top:10px;background:none;border:none;color:var(--muted);font-size:.72rem;font-family:'Cairo';cursor:pointer;text-decoration:underline;}
-
-.dt-summary{width:100%;}
-.dt-summary-title{text-align:center;font-size:1.1rem;font-weight:900;color:#fff;margin-bottom:16px;}
-.dt-sum-row{display:flex;align-items:center;justify-content:space-around;background:rgba(255,255,255,.04);border:1px solid var(--cbr);border-radius:18px;padding:12px 14px;margin-bottom:10px;animation:slideUp .4s ease both;}
-.dt-sum-p{text-align:center;width:38%;}
-.dt-sum-p img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid rgba(245,197,24,.4);}
-.dt-sum-p div{font-size:.72rem;color:var(--text);font-weight:700;margin-top:5px;}
-.dt-sum-vs{font-size:.7rem;color:var(--muted);font-weight:900;}
-
-/* COMPARE */
-.cvh{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.03);border:1px solid var(--cbr);padding:18px;border-radius:20px;}
-.cp{text-align:center;width:40%;}
-.cp img{width:60px;height:60px;border-radius:50%;border:2px solid rgba(255,255,255,.1);object-fit:cover;}
-.cvc{background:var(--secondary);border:3px solid rgba(255,255,255,.08);color:#fff;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.75rem;}
-
-/* NAV */
-.nav{position:fixed;bottom:0;left:0;right:0;background:rgba(13,24,48,.95);backdrop-filter:blur(20px);display:flex;justify-content:space-around;padding:14px 10px calc(20px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.06);z-index:1000;border-radius:30px 30px 0 0;}
-.nb{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--muted);font-weight:700;font-size:.7rem;cursor:pointer;flex:1;transition:.25s;position:relative;}
-.nb.active{color:var(--gold);}
-.nb.active::before{content:'';position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:30px;height:2px;background:var(--gold);border-radius:2px;}
-.nb i{font-style:normal;font-size:1.5rem;}
-
-/* BUTTONS */
-.btn{width:100%;padding:16px;border:none;border-radius:18px;font-weight:900;cursor:pointer;font-family:'Cairo';transition:.25s;font-size:.95rem;margin-bottom:10px;}
-.btn:active{transform:scale(.97);}
-.btn-p{background:linear-gradient(135deg,var(--secondary),var(--primary));color:#fff;border:1px solid rgba(255,255,255,.1);box-shadow:0 8px 25px rgba(26,58,138,.3);}
-.btn-s{background:linear-gradient(135deg,#00b377,#00d68f);color:#fff;}
-.btn-a{background:linear-gradient(135deg,#6c42d4,#9b6ef3);color:#fff;}
-.btn-d{background:linear-gradient(135deg,#cc1f3a,#ff4d6d);color:#fff;}
-.btn-g{background:linear-gradient(135deg,#c9a227,#f5c518);color:#0f1f4b;font-weight:900;}
-input,select{width:100%;padding:14px 16px;border:1px solid rgba(255,255,255,.08);border-radius:16px;font-family:'Cairo';margin-bottom:12px;font-weight:600;font-size:1rem;background:rgba(255,255,255,.04);color:var(--text);transition:.3s;box-sizing:border-box;}
-input:focus,select:focus{border-color:rgba(245,197,24,.4);outline:none;background:rgba(255,255,255,.07);}
-select option{background:#0d1830;}
-
-/* ADMIN */
-.ri{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.03);border:1px solid var(--cbr);border-radius:14px;padding:12px 15px;margin-bottom:8px;}
-.rii{font-size:.82rem;color:var(--text);font-weight:700;}
-.ris{font-size:.63rem;color:var(--muted);margin-top:2px;}
-.delbtn{background:rgba(255,77,109,.1);border:1px solid rgba(255,77,109,.2);color:var(--danger);border-radius:10px;padding:9px 14px;min-height:38px;min-width:38px;font-size:.75rem;cursor:pointer;font-family:'Cairo';font-weight:700;}
-.sessb{background:rgba(0,214,143,.08);border:1px solid rgba(0,214,143,.2);border-radius:16px;padding:12px 16px;margin-bottom:12px;display:flex;align-items:center;gap:12px;}
-.sdot{width:10px;height:10px;border-radius:50%;background:var(--success);animation:sdotA 1.5s ease-in-out infinite;flex-shrink:0;}
-@keyframes sdotA{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
-.bulk-grid{display:grid;gap:10px;}
-.bulk-row{display:grid;grid-template-columns:1fr 80px 80px;gap:8px;align-items:center;background:rgba(255,255,255,.03);border:1px solid var(--cbr);border-radius:14px;padding:10px 14px;}
-.bulk-name{font-size:.85rem;font-weight:700;color:var(--text);}
-.bulk-row input{margin:0;padding:8px 10px;font-size:.85rem;}
-.round-card{background:rgba(255,255,255,.03);border:1px solid var(--cbr);border-radius:18px;padding:16px;margin-bottom:12px;}
-.round-card.arc{border-color:rgba(245,197,24,.3);background:rgba(245,197,24,.04);}
-.round-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
-.round-ttl{font-size:.9rem;font-weight:900;color:var(--text);}
-.rs-act{background:rgba(0,214,143,.1);color:var(--success);border:1px solid rgba(0,214,143,.2);font-size:.65rem;padding:3px 10px;border-radius:10px;font-weight:700;}
-.rs-cls{background:rgba(255,255,255,.06);color:var(--muted);border:1px solid var(--cbr);font-size:.65rem;padding:3px 10px;border-radius:10px;font-weight:700;}
-.shr{display:flex;gap:10px;margin-bottom:15px;}
-.shr .btn{flex:1;padding:12px;margin:0;font-size:.8rem;}
-.ai-box{background:rgba(124,92,252,.06);border:1px solid rgba(124,92,252,.2);border-radius:20px;padding:18px;margin-top:15px;}
-.ai-box p{font-size:.82rem;line-height:1.8;color:var(--text);margin:0;}
-.hidden{display:none!important;}
-@keyframes slideUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
-#archiveList::-webkit-scrollbar{width:4px;}
-#archiveList::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:4px;}
+/* paper entry */
+.qpanel{padding:14px;border-radius:18px;background:var(--panel);border:1px solid var(--line)}
+.qrow{display:flex;gap:10px}
+.qbox{flex:1;min-width:0;padding:10px;border-radius:14px;border:2px dashed var(--line);display:flex;flex-direction:column;gap:6px}
+.qbox.w{border-color:rgba(198,255,61,.5);background:rgba(198,255,61,.05)}.qbox.l{border-color:rgba(255,107,122,.5);background:rgba(255,107,122,.05)}
+.qbox .ql{font-weight:900;font-size:13px}.qbox.w .ql{color:var(--lime)}.qbox.l .ql{color:var(--coral)}
+.qs{display:flex;align-items:center;gap:8px;min-height:34px;font-weight:800;font-size:15px;color:var(--muted)}
+.qs.on{color:var(--text)}
+.attb.w{border-color:var(--lime)!important;background:rgba(198,255,61,.14)!important}
+.attb.l{border-color:var(--coral)!important;background:rgba(255,107,122,.14)!important}
+.qctl{display:flex;align-items:center;gap:10px;margin-top:12px}
+.qstep{display:flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:4px}
+.qstep button{width:44px;height:44px;border-radius:10px;background:var(--chip);border:0;color:var(--text);font-size:24px;font-weight:800}
+.qstep b{min-width:38px;text-align:center;font-family:var(--num);font-size:28px}
+.qquick{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.qquick button{min-height:40px;padding:0 12px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--soft);font-weight:700;font-size:13px}
+.paper{border-radius:16px;border:1px solid var(--line);background:var(--panel);overflow:hidden}
+.paper .ph{display:grid;grid-template-columns:30px 1fr 1fr 64px;gap:6px;padding:10px 12px;font-weight:900;font-size:14px;border-bottom:1px solid var(--line);background:var(--panel2)}
+.paper .ph span:nth-child(2){color:var(--lime)}.paper .ph span:nth-child(3){color:var(--coral)}
+.prow{display:grid;grid-template-columns:30px 1fr 1fr 64px;gap:6px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+.prow:last-child{border-bottom:0}
+.prow .pno{font-family:var(--num);font-weight:800;font-size:18px;color:var(--muted)}
+.pcell{display:flex;align-items:center;gap:8px;background:none;border:0;color:var(--text);text-align:inherit;padding:0;min-width:0;font-weight:800;font-size:14px;line-height:1.35}
+.pcell.l{color:var(--soft)}
+.pend{display:flex;align-items:center;justify-content:flex-end;gap:2px}
+.pcount{font-family:var(--num);font-weight:800;font-size:18px;color:var(--lime);direction:ltr}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="hbadge">⚡ دوري الدومنة الملكي</div>
-  <h1>🏆 لوحة الصدارة</h1>
-  <p>نظام الإحصائيات والقرعة الذكي</p>
-</header>
-
-<!-- TV -->
-<div id="tv">
-  <button class="tvcl" onclick="closeTv()">✕</button>
-  <div class="tvt">🏆 دوري الدومنة الملكي</div>
-  <div id="tvContent" style="width:100%;max-width:860px;"></div>
+<div id="app">
+  <header class="appbar">
+    <div class="brand">
+      <span class="mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M5 12h14"/><circle cx="12" cy="7.2" r="1.1" fill="currentColor"/><circle cx="9.3" cy="16.6" r="1.1" fill="currentColor"/><circle cx="14.7" cy="16.6" r="1.1" fill="currentColor"/></svg></span>
+      <div><b>دوري الدومنة</b><small>ROYAL LEAGUE</small></div>
+    </div>
+    <div class="tools">
+      <span class="chip mode" id="modeChip"></span>
+      <span class="chip" id="seasonChip"></span>
+      <button class="icon" data-act="nav" data-page="admin" aria-label="الإدارة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
+    </div>
+  </header>
+  <div id="banner"></div>
+  <main id="view"><div class="loading">جاري التحميل…</div></main>
 </div>
 
-<!-- DRAW THEATER -->
-<div id="drawTheater">
-  <div class="dt-top">
-    <button class="dt-close" onclick="closeDrawTheater()">✕</button>
-    <div style="flex:1;"></div>
-    <button class="dt-sound" id="dtSoundBtn" onclick="toggleDtSound()">🔊</button>
-  </div>
-  <div class="dt-title">🎲 قرعة الجولة</div>
-  <div class="dt-sub" id="dtSub">تجهيز القرعة...</div>
-  <div class="dt-progress" id="dtProgress"></div>
-  <div class="dt-stage" id="dtStage"></div>
-</div>
+<nav class="nav" aria-label="التنقل الرئيسي"><div class="in" id="nav">
+  <a href="#standings" data-act="nav" data-page="standings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 21h8"/></svg><span>الترتيب</span></a>
+  <a href="#stats" data-act="nav" data-page="stats"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><span>إحصاءات</span></a>
+  <a href="#players" data-act="nav" data-page="players"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>اللاعبون</span></a>
+  <a href="#draw" data-act="nav" data-page="draw"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/><circle cx="7" cy="7" r=".9" fill="currentColor"/><circle cx="15.5" cy="15.5" r=".9" fill="currentColor"/><circle cx="18.5" cy="18.5" r=".9" fill="currentColor"/><path d="M16 5h3a2 2 0 0 1 2 2v3M8 19H5a2 2 0 0 1-2-2v-3"/></svg><span>القرعة</span></a>
+  <a href="#admin" data-act="nav" data-page="admin"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span>الإدارة</span></a>
+</div></nav>
 
-<!-- Profile Modal -->
-<div id="profileModal" class="mo" onclick="closeProfile()">
-  <div class="mb" onclick="event.stopPropagation()">
-    <div id="profileContent"></div>
-    <div style="padding:0 20px 18px;display:flex;gap:10px;">
-      <button class="btn btn-s" style="margin:0;" onclick="exportPlayerCard()">📸 مشاركة البطاقة</button>
-      <button class="btn btn-p" style="margin:0;" onclick="closeProfile()">✕ إغلاق</button>
-    </div>
-  </div>
-</div>
-
-<!-- Add Player Modal -->
-<div id="addPlayerModal" class="mo" onclick="closeModal('addPlayerModal')">
-  <div class="mb" onclick="event.stopPropagation()" style="padding:25px;">
-    <div class="ct"><div class="ctx">👤 إضافة لاعب جديد</div></div>
-    <input type="text" id="npName" placeholder="اسم اللاعب">
-    <input type="url" id="npImg" placeholder="رابط صورة اللاعب (اختياري)">
-    <button class="btn btn-s" onclick="saveNewPlayer()">حفظ اللاعب ✅</button>
-    <button class="btn" onclick="closeModal('addPlayerModal')" style="background:rgba(255,255,255,.06);color:var(--muted);">إلغاء</button>
-  </div>
-</div>
-
-<!-- Round Modal -->
-<div id="roundModal" class="mo" onclick="closeModal('roundModal')">
-  <div class="mb" onclick="event.stopPropagation()" style="padding:25px;">
-    <div class="ct"><div class="ctx">🏟️ جولة جديدة</div></div>
-    <input type="text" id="roundName" placeholder="اسم الجولة">
-    <input type="date" id="roundDate">
-    <button class="btn btn-g" onclick="saveRound()">بدء الجولة 🚀</button>
-    <button class="btn" onclick="closeModal('roundModal')" style="background:rgba(255,255,255,.06);color:var(--muted);">إلغاء</button>
-  </div>
-</div>
-
-<div class="container">
-
-  <!-- HOME -->
-  <div id="page-home">
-    <div class="qs">
-      <div class="qsc"><div class="qsi">👥</div><span class="qsv" id="qs-players">-</span><span class="qsl">لاعب</span></div>
-      <div class="qsc"><div class="qsi">🎮</div><span class="qsv" id="qs-games">-</span><span class="qsl">مباراة</span></div>
-      <div class="qsc"><div class="qsi">🔥</div><span class="qsv" id="qs-hot">-</span><span class="qsl">الأفضل</span></div>
-    </div>
-    <div id="rankNotifArea"></div>
-
-    <div class="card" style="padding:20px;">
-      <div class="ct">
-        <div class="ctx">🏅 منصة التتويج</div>
-        <div style="display:flex;gap:8px;">
-          <button onclick="openTv()" style="background:rgba(124,92,252,.15);color:#9b6ef3;border:1px solid rgba(124,92,252,.25);padding:4px 10px;border-radius:12px;font-size:.62rem;font-weight:700;cursor:pointer;font-family:'Cairo';">📺 TV</button>
-          <button onclick="shareLeaderboardCard()" style="background:rgba(0,214,143,.12);color:var(--success);border:1px solid rgba(0,214,143,.25);padding:4px 10px;border-radius:12px;font-size:.62rem;font-weight:700;cursor:pointer;font-family:'Cairo';">📤 واتساب</button>
-        </div>
-      </div>
-      <div class="podium" id="podiumUI"></div>
-    </div>
-
-    <div class="card">
-      <div class="ct">
-        <div class="ctx">📊 جدول الصدارة</div>
-        <span class="cbadge" id="totalPlayers">-</span>
-      </div>
-      <div class="ftabs">
-        <button class="ftab active" onclick="setFilter('all',this)">الكل</button>
-        <button class="ftab" onclick="setFilter('week',this)">الأسبوع</button>
-        <button class="ftab" onclick="setFilter('month',this)">الشهر</button>
-        <button class="ftab" onclick="setFilter('round',this)">آخر جولة</button>
-      </div>
-      <div id="leaderboardList"></div>
-    </div>
-
-    <div class="card">
-      <div class="ct"><div class="ctx">📂 أرشيف المواجهات</div><span class="cbadge">التواريخ</span></div>
-      <div id="archiveList" style="max-height:380px;overflow-y:auto;"></div>
-    </div>
-
-    <div class="shr">
-      <button class="btn btn-s" onclick="shareLeaderboardCard()">📸 مشاركة واتساب</button>
-      <button class="btn btn-p" onclick="downloadLeaderboardCard()">💾 حفظ الصورة</button>
-    </div>
-  </div>
-
-  <!-- STATS -->
-  <div id="page-stats" class="hidden">
-    <div class="card">
-      <div class="ct"><div class="ctx">⚔️ مقارنة + مواجهات مباشرة</div></div>
-      <div style="display:flex;gap:10px;margin-bottom:12px;">
-        <select id="comp1"></select>
-        <select id="comp2"></select>
-      </div>
-      <button class="btn btn-a" onclick="runComparison()">تحليل المواجهة ⚔️</button>
-      <div id="compResult"></div>
-    </div>
-    <div class="card">
-      <div class="ct"><div class="ctx">🤖 تحليل ذكي</div></div>
-      <p style="font-size:.8rem;color:var(--muted);margin-bottom:14px;">تقرير شامل عن المنافسة الحالية وتوقعات الجولة القادمة.</p>
-      <button class="btn btn-a" onclick="runAIReport()">توليد التقرير 🤖</button>
-      <div id="aiReportContainer"></div>
-    </div>
-    <div class="card">
-      <div class="ct"><div class="ctx">🏅 لوحة الشرف</div></div>
-      <div id="badgesContainer"></div>
-    </div>
-  </div>
-
-  <!-- TEAMS / ROUNDS -->
-  <div id="page-teams" class="hidden">
-    <div class="card">
-      <div class="ct"><div class="ctx">🎲 قرعة منع التكرار</div></div>
-      <p style="font-size:.8rem;color:var(--muted);margin-bottom:15px;">حدد الحاضرين واضغط سحب.</p>
-      <div class="dg" id="drawSelectUI"></div>
-      <button class="btn btn-p" id="drawBtn" onclick="runSmartDraw()">بدء سحب الفرق 🔥</button>
-      <div id="drawResults" style="margin-top:15px;"></div>
-    </div>
-    <div class="card">
-      <div class="ct">
-        <div class="ctx">🏟️ الجولات</div>
-        <button onclick="openModal('roundModal')" style="background:rgba(245,197,24,.12);color:var(--gold);border:1px solid rgba(245,197,24,.2);padding:4px 12px;border-radius:12px;font-size:.65rem;font-weight:700;cursor:pointer;font-family:'Cairo';">+ جولة</button>
-      </div>
-      <div id="roundsList"></div>
-    </div>
-  </div>
-
-  <!-- ADMIN -->
-  <div id="page-admin" class="hidden">
-    <div class="card">
-      <div class="ct">
-        <div class="ctx">👥 إدارة اللاعبين</div>
-        <button onclick="openModal('addPlayerModal')" style="background:rgba(0,214,143,.1);color:var(--success);border:1px solid rgba(0,214,143,.2);padding:4px 12px;border-radius:12px;font-size:.65rem;font-weight:700;cursor:pointer;font-family:'Cairo';">+ إضافة</button>
-      </div>
-      <div id="playersList"></div>
-    </div>
-    <div class="card">
-      <div class="ct"><div class="ctx">🗓️ جلسة اليوم</div></div>
-      <div id="sessionBanner"></div>
-      <button class="btn btn-g" onclick="startSession()">🟢 بدء جلسة اليوم</button>
-    </div>
-    <div class="card">
-      <div class="ct"><div class="ctx">⚡ تسجيل جماعي</div></div>
-      <p style="font-size:.8rem;color:var(--muted);margin-bottom:14px;">أدخل نقاط جميع اللاعبين دفعة واحدة.</p>
-      <input type="date" id="bulkDate">
-      <div class="bulk-grid" id="bulkGrid"></div>
-      <button class="btn btn-s" onclick="saveBulk()">حفظ الكل ✅</button>
-    </div>
-    <div class="card">
-      <div class="ct"><div class="ctx">📝 تسجيل فردي</div></div>
-      <input type="date" id="gameDate">
-      <select id="playerSelect"></select>
-      <div style="display:flex;gap:10px;">
-        <input type="number" id="winInp" placeholder="نقاط الفوز">
-        <input type="number" id="lossInp" placeholder="نقاط الخسارة">
-      </div>
-      <button class="btn btn-p" onclick="addRecord()">حفظ ✅</button>
-    </div>
-    <div class="card">
-      <div class="ct"><div class="ctx">🗂️ آخر النتائج</div></div>
-      <div id="recentRecordsList"></div>
-    </div>
-    <div class="card" style="border:1px solid rgba(255,77,109,.2);">
-      <div class="ct"><div class="ctx">⚙️ الإعدادات</div></div>
-      <button class="btn btn-d" onclick="resetMatchups()">تصفير ذاكرة القرعة 🗑️</button>
-    </div>
-  </div>
-
-</div>
-
-<nav class="nav">
-  <div class="nb active" onclick="switchTab('page-home',this)"><i>🏠</i>الرئيسية</div>
-  <div class="nb" onclick="switchTab('page-stats',this)"><i>🏅</i>الإحصاء</div>
-  <div class="nb" onclick="switchTab('page-teams',this)"><i>🎲</i>القرعة</div>
-  <div class="nb" onclick="requestAdmin(this)"><i>⚙️</i>الإدارة</div>
-</nav>
-
-<!-- hidden canvas for share cards -->
-<canvas id="shareCanvas" style="display:none;"></canvas>
+<div id="sheet" class="sheet hidden" role="dialog" aria-modal="true"><div class="body" id="sheetBody"></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, query, orderBy, onSnapshot, writeBatch, updateDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+/* =====================================================================
+   دوري الدومنة الملكي — النسخة التجريبية v2
+   - المباراة = ثنائي ضد ثنائي. كل الإحصائيات تُحسب من المواجهات.
+   - الموسم 1 = بياناتك القديمة (فوز/خسارة لكل لاعب) كأرشيف.
+   - وضعان: "تجريبي" (على هذا الجهاز فقط) و"مباشر" (Firebase، مجموعات v2_ فقط).
+   ===================================================================== */
+const FB_DEFAULT={apiKey:"AIzaSyDJS8QCZRfa72Vl8NZxFZcLY-ee0CFILzw",authDomain:"koster-499c0.firebaseapp.com",projectId:"koster-499c0",storageBucket:"koster-499c0.firebasestorage.app",messagingSenderId:"170205849470",appId:"1:170205849470:web:7133888e3051c7ab47b52f"};
+const FB=(()=>{const o=(()=>{try{return JSON.parse(localStorage.getItem('dl2_fbcfg')||'null')}catch{return null}})();return o&&o.projectId&&o.apiKey?o:FB_DEFAULT})();
+const CROWN='<svg width="26" height="22" viewBox="0 0 26 22" fill="currentColor" aria-hidden="true"><path d="M2 7l5.5 5L13 2l5.5 10L24 7l-2 12H4z"/></svg>';
+const MIN_GAMES=3;                // أقل عدد كيمات لاعتماد شريك/خصم/ثنائي في الألقاب
 
-const FB={apiKey:"AIzaSyDJS8QCZRfa72Vl8NZxFZcLY-ee0CFILzw",authDomain:"koster-499c0.firebaseapp.com",projectId:"koster-499c0",storageBucket:"koster-499c0.firebasestorage.app",messagingSenderId:"170205849470",appId:"1:170205849470:web:7133888e3051c7ab47b52f"};
-const app=initializeApp(FB);
-const db=getFirestore(app);
+/* ---------- أدوات ---------- */
+const $=(s,el=document)=>el.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const pad=n=>String(n).padStart(2,'0');
+const dstr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>dstr(new Date());
+const daysAgo=n=>{const d=new Date();d.setDate(d.getDate()-n);return dstr(d)};
+const dobj=s=>new Date(s+'T12:00:00');
+const fmtLong=s=>dobj(s).toLocaleDateString('ar-u-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const weekday=s=>dobj(s).toLocaleDateString('ar-u-nu-latn',{weekday:'long'});
+const fmtShort=s=>dobj(s).toLocaleDateString('ar-u-nu-latn',{weekday:'short',day:'numeric',month:'short'});
+const signed=n=>n>0?'+'+n:String(n);
+const pc=(w,l)=>w+l?Math.round(w/(w+l)*100):0;
+const kimTxt=n=>n===1?'كَيم واحد':n===2?'كَيمان':n<=10?n+' كَيمات':n+' كَيماً';
+const matchTxt=n=>n===1?'مواجهة واحدة':n===2?'مواجهتان':n<=10?n+' مواجهات':n+' مواجهة';
+const nightTxt=n=>n===1?'ليلة واحدة':n===2?'ليلتان':n<=10?n+' ليالٍ':n+' ليلة';
+const svg=(d,w=22,sw=2)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const IC={edit:svg('<path d="M4 20h4l11-11-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',18),trash:svg('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',18),plus:svg('<path d="M12 5v14M5 12h14"/>',20,2.4),check:svg('<path d="M5 12.5l4.5 4.5L19 7"/>',18,3),back:svg('<path d="M9 5l7 7-7 7"/>',20,2.2)};
 
-let playersData={},playersDoc={},cachedStats={},cachedHistory={},allRecords=[];
-let selectedForDraw=[],currentDrawResult=[],isAdmin=false;
-let currentFilter='all',cachedRounds=[];
-let lastRankSnapshot={},currentProfileName=null;
+/* ---------- الحالة ---------- */
+const S={
+  mode:LS.get('dl2_mode',/^https?:/.test(location.protocol)?'live':'demo'),
+  players:[],            // [{name,img}]
+  nights:[],             // [{id,date,season,players:[],matches:[{a:[],b:[],sa,sb}]}]
+  legacy:[],             // الموسم 1: [{name,date,win,loss}]
+  meta:{currentSeason:2,champions:[]},
+  page:'standings',viewSeason:null,viewPlayer:null,backTo:'standings',adminTab:'record',unlocked:false,diag:null,user:null,q:{w:[],l:[],n:1},
+  draw:Object.assign({teams:[],done:{},busy:false,pending:null},LS.get('dl2_draw_'+LS.get('dl2_mode',/^https?:/.test(location.protocol)?'live':'demo'),{})),
+  draft:null,error:'',ready:false
+};
+let SH=null;             // حالة النافذة السفلية
+let fb=null,unsubs=[];
 
-// Local, network-free avatar placeholder (SVG data URI) — replaces via.placeholder.com,
-// which is no longer reliable, so this removes broken-image icons and an extra network round-trip.
-const AVATAR_PH="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='50' fill='%231a3a8a'/><circle cx='50' cy='38' r='18' fill='%238899bb'/><path d='M20 90c0-22 14-34 30-34s30 12 30 34' fill='%238899bb'/></svg>";
-
-// Lightweight non-blocking toast (replaces window.alert for a smoother mobile feel)
-function showToast(msg){
-  let type='info';
-  if(msg.indexOf('✅')>-1||msg.indexOf('🆕')>-1)type='success';
-  if(msg.indexOf('⚠')>-1||msg.indexOf('❌')>-1)type='error';
-  const colors={info:'#f5c518',success:'#00d68f',error:'#ff4d6d'};
-  const t=document.createElement('div');
-  t.style.cssText=`position:fixed;bottom:calc(100px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(16px);background:#0d1830;border:1px solid ${colors[type]};color:${colors[type]};padding:12px 22px;border-radius:16px;font-weight:700;font-size:.82rem;z-index:10001;box-shadow:0 10px 30px rgba(0,0,0,.5);font-family:Cairo,sans-serif;opacity:0;transition:.25s ease;max-width:85vw;text-align:center;pointer-events:none;`;
-  t.textContent=msg;
-  document.body.appendChild(t);
-  requestAnimationFrame(()=>{t.style.opacity='1';t.style.transform='translateX(-50%) translateY(0)';});
-  setTimeout(()=>{t.style.opacity='0';t.style.transform='translateX(-50%) translateY(16px)';setTimeout(()=>t.remove(),250);},2600);
+/* ---------- بيانات تجريبية ---------- */
+const NAMES=['سعيد','إبراهيم','سيروان','أحمد','حسن','علي'];
+function demoSeed(){
+  const L=(date,rows)=>rows.map(([name,win,loss])=>({name,date,win,loss}));
+  return{
+    players:NAMES.map(name=>({name,img:''})),
+    legacy:[...L('2026-10-20',[['سعيد',6,4],['إبراهيم',8,3],['سيروان',2,7],['أحمد',6,8]]),
+            ...L('2026-10-27',[['سعيد',4,5],['إبراهيم',9,2],['حسن',5,6],['علي',4,9]]),
+            ...L('2026-11-03',[['سعيد',7,3],['أحمد',4,6],['علي',5,4],['حسن',2,5]])],
+    nights:[{id:'demo1',date:daysAgo(7),season:2,players:[...NAMES],matches:[
+      {a:['سعيد','إبراهيم'],b:['أحمد','سيروان'],sa:4,sb:1},
+      {a:['إبراهيم','حسن'],b:['سيروان','علي'],sa:2,sb:0},
+      {a:['أحمد','علي'],b:['سعيد','حسن'],sa:2,sb:1},
+      {a:['إبراهيم','علي'],b:['حسن','أحمد'],sa:7,sb:3}]}],
+    meta:{currentSeason:2,champions:[]}
+  };
 }
-window.showToast=showToast;
+function loadDemo(){
+  let d=LS.get('dl2_demo',null);
+  if(!d||!d.players){d=demoSeed();LS.set('dl2_demo',d)}
+  S.players=d.players;S.legacy=d.legacy||[];S.nights=d.nights||[];S.meta={currentSeason:2,champions:[],...d.meta};
+  sortNights();
+}
+function persistDemo(){LS.set('dl2_demo',{players:S.players,legacy:S.legacy,nights:S.nights,meta:S.meta})}
+const sortNights=()=>S.nights.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:String(a.id).localeCompare(String(b.id)));
 
-// ===== IMAGE LOADER (fixes CORS) =====
-// Loads images as base64 blobs to bypass CORS restrictions with html2canvas
-async function loadImageAsBase64(url){
-  if(!url||url.includes('placeholder')) return null;
+/* ---------- Firebase (الوضع المباشر) ---------- */
+async function fbInit(){
+  if(fb)return fb;
+  const [A,F,AU]=await Promise.all([import('https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js'),import('https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js')]);
+  const app=A.initializeApp(FB,'dl2');
+  const auth=AU.getAuth(app);
+  fb={fs:F,db:F.getFirestore(app),au:AU,auth};
+  AU.onAuthStateChanged(auth,u=>{S.user=u;if(S.ready)render()});
+  return fb;
+}
+const withTimeout=(p,ms=9000)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('انتهت مهلة الاتصال')),ms))]);
+async function loadLive(){
+  const {fs,db}=await fbInit();
+  const [ps,gr,mt]=await withTimeout(Promise.all([fs.getDocs(fs.collection(db,'players')),fs.getDocs(fs.collection(db,'game_records')),fs.getDoc(fs.doc(db,'v2_meta','state'))]));
+  S.players=ps.docs.map(d=>({id:d.id,name:d.data().name,img:d.data().imageUrl||''})).filter(p=>p.name).sort((a,b)=>a.name.localeCompare(b.name,'ar'));
+  S.legacy=gr.docs.map(d=>{const r=d.data();return{name:r.name,date:r.date,win:+r.win||0,loss:+r.loss||0}}).filter(r=>r.name&&r.date);
+  if(mt.exists())S.meta={currentSeason:2,champions:[],...mt.data()};
+  const first=new Promise((res,rej)=>{
+    let done=false;
+    unsubs.push(fs.onSnapshot(fs.collection(db,'v2_nights'),snap=>{
+      S.nights=snap.docs.map(d=>({id:d.id,...d.data()}));sortNights();
+      if(!done){done=true;res()}else render();
+    },err=>{if(!done){done=true;rej(err)}else toast('خطأ في المزامنة: '+err.code,true)}));
+    unsubs.push(fs.onSnapshot(fs.doc(db,'v2_meta','state'),snap=>{if(snap.exists()){S.meta={currentSeason:2,champions:[],...snap.data()};render()}}));
+  });
+  await withTimeout(first);
+}
+
+/* ---------- طبقة الحفظ ---------- */
+const Data={
+  async saveNight(n){
+    const clean=clone({date:n.date,season:seasonOf(n.date),players:n.players,matches:n.matches});
+    if(S.mode==='demo'){
+      const id=n.id||('n'+Date.now());const night={...clean,id};
+      const i=S.nights.findIndex(x=>x.id===id);
+      if(i>=0)S.nights[i]=night;else S.nights.push(night);
+      sortNights();persistDemo();return id;
+    }
+    const {fs,db}=await fbInit();clean.updatedAt=new Date().toISOString();
+    if(n.id){await withTimeout(fs.setDoc(fs.doc(db,'v2_nights',n.id),clean));return n.id}
+    const r=await withTimeout(fs.addDoc(fs.collection(db,'v2_nights'),clean));return r.id;
+  },
+  async deleteNight(id){
+    if(S.mode==='demo'){S.nights=S.nights.filter(n=>n.id!==id);persistDemo();return}
+    const {fs,db}=await fbInit();await withTimeout(fs.deleteDoc(fs.doc(db,'v2_nights',id)));
+  },
+  async savePlayer(p){
+    const rec={name:p.name,img:p.img||''};
+    if(S.mode==='demo'){
+      const i=S.players.findIndex(x=>x.name===p.name);
+      if(i>=0)S.players[i]={...S.players[i],...rec};else S.players.push({id:'p'+Date.now(),...rec});
+      S.players.sort((a,b)=>a.name.localeCompare(b.name,'ar'));persistDemo();return;
+    }
+    const {fs,db}=await fbInit();const ex=S.players.find(x=>x.name===p.name);
+    if(ex&&ex.id){await withTimeout(fs.updateDoc(fs.doc(db,'players',ex.id),{imageUrl:rec.img}));ex.img=rec.img}
+    else{const r=await withTimeout(fs.addDoc(fs.collection(db,'players'),{name:rec.name,imageUrl:rec.img}));S.players.push({id:r.id,...rec});S.players.sort((a,b)=>a.name.localeCompare(b.name,'ar'))}
+  },
+  async deletePlayer(name){
+    const ex=S.players.find(x=>x.name===name);if(!ex)return;
+    if(S.mode==='live'&&ex.id){const {fs,db}=await fbInit();await withTimeout(fs.deleteDoc(fs.doc(db,'players',ex.id)))}
+    S.players=S.players.filter(x=>x.name!==name);if(S.mode==='demo')persistDemo();
+  },
+  async saveMeta(m){
+    S.meta=clone(m);
+    if(S.mode==='demo'){persistDemo();return}
+    const {fs,db}=await fbInit();await withTimeout(fs.setDoc(fs.doc(db,'v2_meta','state'),clone(m)));
+  }
+};
+
+/* ---------- محرك الإحصائيات ---------- */
+const bump=(map,k,w,l)=>{const o=map[k]||(map[k]={w:0,l:0,m:0});o.w+=w;o.l+=l;o.m++};
+function computeSeason(sn){
+  const P={},D={};let kims=0,nightsN=0;
+  const mk=name=>P[name]||(P[name]={name,w:0,l:0,nights:new Set(),partners:{},opps:{},log:[]});
+  if(sn===1){
+    S.legacy.forEach(r=>{const o=mk(r.name);o.w+=r.win;o.l+=r.loss;o.nights.add(r.date)});
+    kims=Math.round(Object.values(P).reduce((a,p)=>a+p.w,0)/2);
+    nightsN=new Set(S.legacy.map(r=>r.date)).size;
+  }
+  {
+    S.nights.filter(n=>seasonOf(n.date)===sn).forEach(n=>{
+      nightsN++;
+      n.matches.forEach(m=>{
+        kims+=m.sa+m.sb;
+        [[m.a,m.b,m.sa,m.sb],[m.b,m.a,m.sb,m.sa]].forEach(([team,opp,won,lost])=>{
+          const key=[...team].sort().join('|');
+          const d=D[key]||(D[key]={players:[...team].sort(),w:0,l:0,m:0});d.w+=won;d.l+=lost;d.m++;
+          team.forEach(p=>{
+            const o=mk(p);o.w+=won;o.l+=lost;o.nights.add(n.date);
+            const mate=team.find(x=>x!==p);
+            bump(o.partners,mate,won,lost);
+            opp.forEach(q=>bump(o.opps,q,won,lost));
+            o.log.push({date:n.date,mate,opp,won,lost});
+          });
+        });
+      });
+    });
+  }
+  const rows=Object.values(P).map(p=>({name:p.name,w:p.w,l:p.l,games:p.w+p.l,net:p.w-p.l,wr:p.w+p.l?p.w/(p.w+p.l):0,nights:p.nights.size}))
+    .sort((a,b)=>b.net-a.net||b.wr-a.wr||a.name.localeCompare(b.name,'ar'));
+  const duos=Object.values(D).map(d=>({...d,games:d.w+d.l,wr:d.w+d.l?d.w/(d.w+d.l):0}));
+  return{rows,P,duos,kims,nights:nightsN};
+}
+function tally(matches){
+  const T={};
+  matches.forEach(m=>{[[m.a,m.sa,m.sb],[m.b,m.sb,m.sa]].forEach(([team,won,lost])=>team.forEach(p=>{const o=T[p]||(T[p]={name:p,w:0,l:0});o.w+=won;o.l+=lost}))});
+  return Object.values(T).map(o=>({...o,net:o.w-o.l})).sort((a,b)=>b.net-a.net||a.name.localeCompare(b.name,'ar'));
+}
+const seasonOf=d=>Math.max(1,(+String(d).slice(0,4)||2026)-2025);   // 2026 = الموسم 1، 2027 = الموسم 2 ...
+const nowSeason=()=>seasonOf(today());
+function champions(){
+  return seasonList().filter(n=>n<nowSeason()).map(n=>{const r=computeSeason(n).rows[0];return r?{season:n,name:r.name,net:r.net,w:r.w,l:r.l}:null}).filter(Boolean);
+}
+const seasonList=()=>{
+  const s=new Set([nowSeason()]);
+  S.nights.forEach(n=>s.add(seasonOf(n.date)));
+  if(S.legacy.length)s.add(1);
+  return [...s].sort((a,b)=>b-a);
+};
+const seasonLabel=n=>'الموسم '+n+' · '+(2025+n);
+const curSeason=()=>S.viewSeason??nowSeason();
+const allNames=()=>{
+  const s=new Set(S.players.map(p=>p.name));
+  S.nights.forEach(n=>n.matches.forEach(m=>[...m.a,...m.b].forEach(x=>s.add(x))));
+  S.legacy.forEach(r=>s.add(r.name));
+  return [...s].sort((a,b)=>a.localeCompare(b,'ar'));
+};
+
+/* ---------- مكونات صغيرة ---------- */
+function avatar(name,size=36){
+  const p=S.players.find(x=>x.name===name);
+  const img=p&&p.img?`<img src="${esc(p.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:'';
+  return `<span class="av" style="--s:${size}px">${img}</span>`;
+}
+const pair=(team,size=30)=>`<span class="pair">${team.map(n=>avatar(n,size)).join('')}</span>`;
+function toast(msg,err=false){
+  const t=$('#toast');t.textContent=msg;t.className='show'+(err?' err':'');
+  clearTimeout(toast.h);toast.h=setTimeout(()=>{t.className=''},2800);
+}
+function bar(p,low){return `<div class="bar"><i class="${low?'low':''}" style="width:${p}%"></i></div>`}
+
+/* ---------- المسودة (الليلة قيد الإدخال) ---------- */
+const newDraft=()=>({id:null,date:today(),season:null,attendees:[],matches:[]});
+const saveDraft=()=>LS.set('dl2_draft_'+S.mode,S.draft);
+
+/* =====================================================================
+   الشاشات
+   ===================================================================== */
+function render(){
+  $('#modeChip').textContent=S.mode==='live'?'مباشر':'تجريبي';
+  $('#seasonChip').textContent='الموسم '+nowSeason();
+  $('#banner').innerHTML=S.error?`<div class="banner">${esc(S.error)}</div>`:'';
+  const key=S.page==='player'?'players':S.page;
+  document.querySelectorAll('#nav a').forEach(a=>a.setAttribute('aria-current',a.dataset.page===key?'page':'false'));
+  const v=$('#view');
+  if(!S.ready){v.innerHTML='<div class="loading">جاري التحميل…</div>';return}
+  const fn={standings:rStandings,stats:rStats,players:rPlayers,draw:rDraw,admin:rAdmin,player:rPlayer}[S.page]||rStandings;
+  v.innerHTML=fn();
+  if(SH)renderSheet();
+}
+function go(page,opts={}){
+  if(page!=='admin')closeSheetIf();
+  if(page==='player'){S.backTo=S.page==='player'?S.backTo:S.page}
+  S.page=page;Object.assign(S,opts);window.scrollTo(0,0);render();
+}
+
+/* ----- الترتيب ----- */
+function seasonPills(){
+  const list=seasonList();if(list.length<2)return '';
+  const sn=curSeason();
+  return `<div class="pills" role="group" aria-label="الموسم">${list.map(n=>`<button class="pill" data-act="season" data-s="${n}" aria-pressed="${n===sn}">${seasonLabel(n)}</button>`).join('')}</div>`;
+}
+function podium(rows,sn){
+  const order=[1,0,2].filter(i=>rows[i]);
+  const cols=order.map(i=>{const r=rows[i],k=i+1;
+    return `<button class="pod p${k}" data-act="player" data-name="${esc(r.name)}" aria-label="المركز ${k}: ${esc(r.name)}">
+      <div class="who">${k===1?`<span class="crownI">${CROWN}</span>`:''}<span class="avw">${avatar(r.name,k===1?104:76)}<i class="medal">${k}</i></span>
+      <div class="nm">${esc(r.name)}</div><div class="st">${r.w} فوز · ${r.l} خسارة</div></div>
+      <div class="block"><span class="rk">${k}</span><span class="nt ${r.net>0?'pos':r.net<0?'neg':''}">${signed(r.net)}</span></div></button>`}).join('');
+  const sp=[[12,30,0],[84,50,.9],[28,160,1.7],[70,190,2.3],[50,10,.4],[92,150,1.3]].map(([l,t,d])=>`<i class="spk" style="left:${l}%;top:${t}px;animation-delay:${d}s"></i>`).join('');
+  return `<div class="stage"><div class="beam"></div><div class="halo"></div>${sp}<div class="podium">${cols}</div><div class="floor"></div></div>`;
+}
+function rStandings(){
+  const sn=curSeason(),T=computeSeason(sn),rows=T.rows,champs=champions();
+  let h=`<div class="eyebrow"><span class="tag">${sn===nowSeason()?'مباشر':'أرشيف'}</span><span class="sub">${seasonLabel(sn)} · بصافي النقاط</span></div><h1>منصة المتصدرين</h1>${seasonPills()}`;
+  if(!rows.length){
+    h+=`<div class="empty" style="margin-top:14px">لا توجد نتائج في هذا الموسم بعد.<br>سجّل أول ليلة من تبويب «الإدارة».</div>`;
+  }else{
+    h+=podium(rows,sn);
+    h+=`<button class="btn ghost" data-act="share-img" style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:20px">${svg('<circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6"/>',20)}مشاركة الترتيب كصورة</button>`;
+    if(rows.length>3){
+      h+=`<div class="sec-h" style="margin-top:4px"><h2>بقية اللاعبين</h2></div><div class="list">`+rows.slice(3).map((r,i)=>`
+        <button class="row sm" data-act="player" data-name="${esc(r.name)}">
+          <span class="rank" style="font-size:22px">${i+4}</span>${avatar(r.name,38)}
+          <div class="grow"><div class="name">${esc(r.name)}</div><div class="meta">${r.w} فوز · ${r.l} خسارة · ${pc(r.w,r.l)}%</div></div>
+          <span class="net ${r.net>0?'pos':r.net<0?'neg':''}" style="font-size:26px">${signed(r.net)}</span>
+        </button>`).join('')+`</div>`;
+    }
+    h+=`<div class="hint" style="text-align:center;margin-top:18px">${kimTxt(T.kims)} · ${nightTxt(T.nights)} · ${rows.length} لاعبين</div>`;
+  }
+  if(champs.length){
+    h+=`<div class="sec"><div class="sec-h"><h2>سجل الأبطال</h2></div><div class="list">`+
+      champs.map(c=>`<div class="row">${avatar(c.name,42)}<div class="grow"><div class="name">${esc(c.name)}</div><div class="meta">بطل الموسم ${c.season} · ${c.w} فوز / ${c.l} خسارة</div></div><span class="net pos" style="font-size:28px">${signed(c.net)}</span></div>`).join('')+`</div></div>`;
+  }
+  return h;
+}
+
+/* ----- اللاعبون ----- */
+function rPlayers(){
+  const sn=curSeason(),T=computeSeason(sn);
+  const names=allNames();
+  let h=`<div class="eyebrow"><span class="tag">اللاعبون</span><span class="sub">${seasonLabel(sn)}</span></div><h1>من في الدوري</h1>${seasonPills()}<div class="list" style="margin-top:14px">`;
+  h+=names.map(n=>{const r=T.rows.find(x=>x.name===n);
+    return `<button class="row" data-act="player" data-name="${esc(n)}">${avatar(n,46)}
+      <div class="grow"><div class="name">${esc(n)}</div><div class="meta">${r?`${r.w} فوز · ${r.l} خسارة · ${pc(r.w,r.l)}%`:'لم يلعب في هذا الموسم'}</div></div>
+      ${r?`<span class="net ${r.net>0?'pos':r.net<0?'neg':''}" style="font-size:28px">${signed(r.net)}</span>`:''}</button>`}).join('');
+  return h+'</div>';
+}
+
+/* ----- بطاقة اللاعب ----- */
+function rPlayer(){
+  const name=S.viewPlayer,sn=curSeason(),T=computeSeason(sn);
+  const p=T.P[name],row=T.rows.find(r=>r.name===name),rank=row?T.rows.indexOf(row)+1:0;
+  const w=row?row.w:0,l=row?row.l:0,net=w-l,wr=pc(w,l);
+  let h=`<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+    <button class="btn sm ghost" data-act="back" style="display:flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--soft)">${IC.back}رجوع</button>
+    <span class="sub">${seasonLabel(sn)}</span></div>
+  <section class="hero"><div class="top">${avatar(name,84)}<div>
+    <div class="nm">${esc(name)}</div>
+    <div style="margin-top:8px;display:flex;align-items:center;gap:8px">${row?`<span class="crown"><span class="t">المركز ${rank} من ${T.rows.length}</span></span>`:'<span class="sub">لم يلعب في هذا الموسم</span>'}</div>
+  </div></div>
+  <div class="tiles"><div class="tile"><span class="n">${w}</span><span class="l">فوز</span></div>
+    <div class="tile"><span class="n" style="color:var(--soft)">${l}</span><span class="l">خسارة</span></div>
+    <div class="tile hl"><span class="n ${net>0?'pos':net<0?'neg':''}">${signed(net)}</span><span class="l">الصافي</span></div></div>
+  <div><div class="wr"><span>نسبة الفوز</span><span class="n">${wr}%</span></div>${bar(wr,wr<50)}</div></section>`;
+  if(!p||!Object.keys(p.partners).length){
+    if(p)h+=`<div class="empty" style="margin-top:20px">لا توجد مواجهات بنظام الثنائيات لهذا اللاعب بعد. الشركاء والخصوم يظهرون من الليالي المسجّلة بالنظام الجديد (الموسم 1 القديم مسجّل بفوز وخسارة فقط).</div>`;
+    return h;
+  }
+  const lst=(map)=>Object.entries(map).map(([k,v])=>({name:k,w:v.w,l:v.l,games:v.w+v.l,m:v.m,wr:v.w+v.l?v.w/(v.w+v.l):0})).sort((a,b)=>b.wr-a.wr||b.games-a.games);
+  const partners=lst(p.partners),opps=lst(p.opps);
+  const pq=partners.filter(x=>x.games>=MIN_GAMES&&x.wr>0.5);const bestP=pq.length?pq[0].name:null;
+  const oq=opps.filter(x=>x.games>=MIN_GAMES);let easy=null,hard=null;
+  if(oq.length>=2){easy=oq[0].name;hard=oq[oq.length-1].name;if(oq[0].wr===oq[oq.length-1].wr){easy=hard=null}}
+  const rowH=(x,tag)=>`<div class="card" style="padding:14px"><div style="display:flex;align-items:center;gap:12px">${avatar(x.name,40)}
+    <div class="grow" style="flex:1"><div class="name" style="font-weight:800;font-size:17px">${esc(x.name)}${tag||''}</div><div class="meta" style="font-size:12px;color:var(--muted);margin-top:2px">${matchTxt(x.m)} · ${kimTxt(x.games)}</div></div>
+    <span class="n" style="font-size:30px">${x.w} - ${x.l}</span></div>
+    <div style="display:flex;align-items:center;gap:10px;margin-top:8px"><div class="bar" style="flex:1;margin:0"><i class="${x.wr<.5?'low':''}" style="width:${Math.round(x.wr*100)}%"></i></div><span class="n" style="font-size:14px;color:var(--soft)">${Math.round(x.wr*100)}%</span></div></div>`;
+  h+=`<div class="sec"><div class="sec-h"><div><h2>الشركاء</h2><div class="hint">نتيجتك حين يكون هذا اللاعب معك</div></div></div><div class="list">${partners.map(x=>rowH(x,x.name===bestP?'<span class="tagsm">أفضل شريك</span>':'')).join('')}</div></div>`;
+  h+=`<div class="sec"><div class="sec-h"><div><h2>الخصوم</h2><div class="hint">نتيجتك حين يكون في الفريق المقابل</div></div></div><div class="list">${opps.map(x=>rowH(x,x.name===easy?'<span class="tagsm">الأسهل</span>':x.name===hard?'<span class="tagsm bad">الأصعب</span>':'')).join('')}</div></div>`;
+  const last=[...p.log].reverse().slice(0,8);
+  h+=`<div class="sec"><div class="sec-h"><h2>آخر المواجهات</h2></div><div class="list">${last.map(x=>`
+    <div class="log ${x.won<x.lost?'lost':''}"><div class="grow">
+      <div style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px">${avatar(x.mate,28)}مع ${esc(x.mate)}</div>
+      <div style="font-weight:500;font-size:13px;color:var(--soft);margin-top:3px">ضد ${esc(x.opp.join(' + '))} · ${fmtShort(x.date)}</div></div>
+      <div style="text-align:center"><div class="s ${x.won>x.lost?'pos':x.won<x.lost?'neg':''}">${x.won} - ${x.lost}</div></div></div>`).join('')}</div></div>`;
+  return h;
+}
+
+/* ----- إحصاءات ----- */
+function nightRows(sn){
+  const out=[];
+  if(sn===1){
+    const by={};S.legacy.forEach(r=>{(by[r.date]||(by[r.date]=[])).push({name:r.name,w:r.win,l:r.loss,net:r.win-r.loss})});
+    Object.entries(by).forEach(([date,a])=>out.push({date,rows:a.sort((x,y)=>y.net-x.net||x.name.localeCompare(y.name,'ar')),kims:Math.round(a.reduce((t,x)=>t+x.w,0)/2)}));
+  }
+  S.nights.filter(n=>seasonOf(n.date)===sn).forEach(n=>out.push({date:n.date,rows:tally(n.matches),kims:n.matches.reduce((a,m)=>a+m.sa+m.sb,0)}));
+  return out.sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);
+}
+function rStats(){
+  const sn=curSeason(),T=computeSeason(sn),rows=T.rows;
+  let h=`<div class="eyebrow"><span class="tag">إحصاءات</span><span class="sub">${seasonLabel(sn)}</span></div><h1>الأرقام</h1>${seasonPills()}`;
+  if(!rows.length)return h+`<div class="empty" style="margin-top:14px">لا توجد بيانات في هذا الموسم بعد.</div>`;
+  const nights=nightRows(sn);
+  h+=`<div class="kpis"><div class="kpi"><span class="n">${T.kims}</span><span class="l">كَيم</span></div><div class="kpi"><span class="n">${T.nights}</span><span class="l">ليلة</span></div><div class="kpi"><span class="n">${rows.length}</span><span class="l">لاعب</span></div><div class="kpi"><span class="n">${T.nights?Math.round(T.kims/T.nights):0}</span><span class="l">كَيم/ليلة</span></div></div>`;
+  // نجومية الليالي وأفضل ليلة وسلاسل الليالي الرابحة
+  const stars={},streak={},cur={};let best=null;
+  [...nights].reverse().forEach(n=>{
+    const top=n.rows[0]?n.rows[0].net:0;
+    n.rows.forEach(r=>{
+      if(r.net===top&&top>0)stars[r.name]=(stars[r.name]||0)+1;
+      if(!best||r.net>best.net)best={name:r.name,net:r.net,date:n.date};
+      if(r.net>0){cur[r.name]=(cur[r.name]||0)+1;streak[r.name]=Math.max(streak[r.name]||0,cur[r.name])}else cur[r.name]=0;
+    });
+  });
+  const mx=(arr,f)=>arr.reduce((b,x)=>(b==null||f(x)>f(b)?x:b),null);
+  const q=rows.filter(r=>r.games>=MIN_GAMES);
+  const aw=[];
+  const topW=mx(rows,r=>r.w);aw.push(['الأكثر فوزاً',topW.name,topW.w,'فوز']);
+  if(q.length){const b=mx(q,r=>r.wr);aw.push(['الأعلى نسبة فوز',b.name,Math.round(b.wr*100)+'%','']);}
+  const att=mx(rows,r=>r.nights);aw.push(['الأكثر حضوراً',att.name,att.nights,'ليلة']);
+  const pl=mx(rows,r=>r.games);aw.push(['الأكثر لعباً',pl.name,pl.games,'كَيم']);
+  const sk=Object.entries(stars).sort((a,b)=>b[1]-a[1])[0];if(sk)aw.push(['نجم الليالي',sk[0],sk[1],'مرة']);
+  if(best&&best.net>0)aw.push(['أفضل ليلة',best.name,'+'+best.net,fmtShort(best.date)]);
+  const st=Object.entries(streak).sort((a,b)=>b[1]-a[1])[0];if(st&&st[1]>1)aw.push(['أطول سلسلة ليالٍ رابحة',st[0],st[1],'ليالٍ']);
+  const bad=mx(rows,r=>r.l);if(bad&&bad.l>0)aw.push(['الأكثر خسارة',bad.name,bad.l,'خسارة']);
+  h+=`<div class="sec"><div class="sec-h"><h2>الألقاب</h2></div><div class="awards">`+aw.map(([lab,name,v,u])=>`<button class="aw" data-act="player" data-name="${esc(name)}"><span class="lab">${lab}</span><span class="who">${avatar(name,34)}<span style="overflow:hidden;text-overflow:ellipsis">${esc(name)}</span></span><span class="v">${v}<small>${u}</small></span></button>`).join('')+`</div></div>`;
+  if(nights.length){
+    h+=`<div class="sec"><div class="sec-h"><h2>كل الليالي</h2><span class="sub">${nights.length} · اضغط للتفاصيل</span></div><div class="list">`+nights.map(n=>{const t=n.rows[0];return `
+      <details class="nt-d"><summary>${t?avatar(t.name,40):''}
+        <div style="flex:1;min-width:0"><div style="font-weight:800;font-size:16px">${esc(fmtShort(n.date))}</div><div class="hint">${t?'نجم الليلة: '+esc(t.name)+' · ':''}${n.rows.length} لاعبين · ${kimTxt(n.kims)}</div></div>
+        ${t?`<span class="n ${t.net>0?'pos':''}" style="font-size:28px">${signed(t.net)}</span>`:''}<span class="chev">${IC.back}</span></summary>
+        <div class="tbl" style="border:0;border-radius:0"><div class="tr h"><span>اللاعب</span><span class="c">فوز</span><span class="c">خسارة</span><span class="c">الصافي</span></div>`+
+        n.rows.map(x=>`<div class="tr"><span class="nm">${avatar(x.name,28)}${esc(x.name)}</span><span class="c n">${x.w}</span><span class="c n" style="color:var(--soft)">${x.l}</span><span class="c n ${x.net>0?'pos':x.net<0?'neg':''}" style="font-size:22px">${signed(x.net)}</span></div>`).join('')+`</div></details>`}).join('')+`</div></div>`;
+  }
+  if(!T.duos.length)return h+`<div class="hint" style="text-align:center;margin-top:18px">الثنائيات تظهر من الليالي التي تُسجَّل بنظام الثنائي ضد الثنائي.</div>`;
+  const duos=[...T.duos].sort((a,b)=>b.wr-a.wr||b.games-a.games);
+  const dq=duos.filter(d=>d.games>=MIN_GAMES);
+  if(dq.length>=2){
+    const g=dq[0],u=dq[dq.length-1];
+    if(g!==u&&g.wr!==u.wr)h+=`<div class="sec"><div class="sec-h"><h2>الثنائيات</h2></div><div class="hl2">
+    <div class="hlc"><span class="lab">الثنائي الذهبي</span>${pair(g.players,34)}<div class="nm">${esc(g.players.join(' + '))}</div><div class="big">${Math.round(g.wr*100)}%</div><div class="hint n" style="font-family:inherit;direction:ltr;text-align:right">${g.w} - ${g.l}</div></div>
+    <div class="hlc bad"><span class="lab">الثنائي المنحوس</span>${pair(u.players,34)}<div class="nm">${esc(u.players.join(' + '))}</div><div class="big">${Math.round(u.wr*100)}%</div><div class="hint n" style="font-family:inherit;direction:ltr;text-align:right">${u.w} - ${u.l}</div></div></div></div>`;
+  }
+  h+=`<div class="sec"><div class="sec-h"><h2>كل الثنائيات</h2><span class="sub">${duos.length} ثنائيات</span></div><div class="list">`+duos.map(d=>`
+    <div class="card" style="padding:13px 14px"><div style="display:flex;align-items:center;gap:12px">${pair(d.players,32)}
+      <div style="flex:1"><div style="font-weight:800;font-size:16px">${esc(d.players.join(' + '))}</div><div class="hint">${d.games<MIN_GAMES?'عيّنة صغيرة · ':''}${kimTxt(d.games)}</div></div>
+      <span class="n" style="font-size:28px">${d.w} - ${d.l}</span></div>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:8px"><div class="bar" style="flex:1;margin:0"><i class="${d.wr<.5?'low':''}" style="width:${Math.round(d.wr*100)}%"></i></div><span class="n" style="font-size:14px;color:var(--soft);min-width:40px;text-align:left">${Math.round(d.wr*100)}%</span></div></div>`).join('')+`</div></div>
+    <div class="hint" style="text-align:center;margin-top:16px">الألقاب تُحتسب بعد ${MIN_GAMES} كَيمات على الأقل.</div>`;
+  return h;
+}
+
+/* ----- القرعة (تقسيم فرق الليلة كلها مرة واحدة) ----- */
+const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const keyOf=(x,y)=>[x,y].sort().join('|');
+function pickTeams(att,prev){
+  // سجل الثنائيات من كل الليالي (الأحدث أثقل)
+  const ms=[];S.nights.forEach(n=>n.matches.forEach(m=>ms.push(m)));
+  const hist={};ms.forEach((m,i)=>{const age=ms.length-i;[m.a,m.b].forEach(t=>{const k=keyOf(...t),e=hist[k]||(hist[k]={c:0,w:0});e.c++;e.w+=1/age})});
+  const prevSet=prev&&prev.length?new Set(prev.map(t=>keyOf(...t))):null;
+  let best=null;
+  for(let it=0;it<400;it++){
+    const sh=shuffle(att),teams=[];for(let i=0;i<sh.length;i+=2)teams.push([sh[i],sh[i+1]]);
+    let sc=0;teams.forEach(t=>{const e=hist[keyOf(...t)];if(e)sc+=e.c*6+e.w*40});
+    if(prevSet&&teams.every(t=>prevSet.has(keyOf(...t))))sc+=30;
+    sc+=Math.random()*0.5;
+    if(!best||sc<best.sc)best={teams,sc};
+  }
+  return shuffle(best.teams).map(t=>shuffle(t));
+}
+function robin(T){
+  const ids=[...Array(T).keys()];if(T%2)ids.push(null);
+  const n=ids.length,rounds=[];let arr=[...ids];
+  for(let r=0;r<n-1;r++){const ms=[];for(let i=0;i<n/2;i++){const a=arr[i],b=arr[n-1-i];if(a!=null&&b!=null)ms.push([a,b])}rounds.push(ms);arr=[arr[0],arr[n-1],...arr.slice(1,n-1)]}
+  return rounds;
+}
+const saveDraw=()=>LS.set('dl2_draw_'+S.mode,{teams:S.draw.teams,done:S.draw.done});
+function teamCard(t,label,slotBase){
+  return `<div class="tcard t">${slotBase!=null?`<span class="tnum">${label}</span>`:`<span class="tnum">${label}</span>`}${pair(t,58)}<div style="flex:1;min-width:0"><div class="tn" style="font-size:20px">${t.map((n,i)=>`<div class="slotline" style="min-height:34px"><span class="slot" ${slotBase!=null?`data-slot="${slotBase+i}"`:''}>${esc(n)}</span></div>`).join('')}</div></div></div>`;
+}
+function rDraw(){
+  const att=S.draft.attendees,pool=allNames(),D=S.draw,busy=D.busy;
+  const teams=D.pending||D.teams||[];
+  const even=att.length%2===0,ok=att.length>=4&&even;
+  let h=`<div class="eyebrow"><span class="tag">القرعة</span><span class="sub">تقسيم فرق الليلة</span></div><h1>اسحب الفرق</h1>
+  <div class="sec" style="margin-top:14px"><div class="sec-h"><h2>من حضر؟</h2><span class="sub">${att.length} لاعبين${att.length?` · <button data-act="att-clear" style="background:none;border:0;color:var(--lime);font-weight:800;font-size:13px;padding:6px">مسح الكل</button>`:''}</span></div><div class="att">`+
+    pool.map(n=>`<button class="attb" data-act="toggle-att" data-name="${esc(n)}" aria-pressed="${att.includes(n)}">${avatar(n,30)}${esc(n)}</button>`).join('')+`</div>
+    <div class="hint" style="margin-top:8px">اختر الحاضرين بعدد زوجي (4 أو 6 أو 8…). تُسحب القرعة مرة واحدة لكل الليلة فتتكوّن الفرق، وتتجنب القرعة الثنائيات التي لعبت معاً مؤخراً.</div></div>`;
+  if(teams.length){
+    h+=`<div class="tgrid">`+teams.map((t,i)=>teamCard(t,i+1,busy?i*2:null)).join('')+`</div>`;
+    if(!busy){
+      const R=teams.length===2?[[[0,1]]]:robin(teams.length);
+      h+=`<div class="sec"><div class="sec-h"><h2>المواجهات</h2><span class="sub">كل فريق يلاقي كل فريق</span></div>`+
+        R.map((ms,ri)=>`<div class="rr">${R.length>1?`<h3>الجولة ${ri+1}</h3>`:''}`+ms.map(([a,b])=>{
+          const key=a+'-'+b,done=D.done&&D.done[key];
+          return `<div class="mrow ${done?'done':''}"><div class="grow">فريق ${a+1} <span style="color:var(--muted)">ضد</span> فريق ${b+1}<small>${esc(teams[a].join(' + '))} · ${esc(teams[b].join(' + '))}${done?' · سُجّلت ✓':''}</small></div>${done?'':`<button class="btn sm ghost" data-act="draw-record" data-a="${a}" data-b="${b}">سجّل</button>`}</div>`}).join('')+`</div>`).join('')+`</div>`;
+    }
+  }else{
+    h+=`<div class="empty" style="margin-top:14px">اختر الحاضرين بعدد زوجي ثم اضغط «اسحب القرعة».</div>`;
+  }
+  h+=`<div class="sec" style="display:flex;flex-direction:column;gap:10px;margin-top:18px">
+    <button class="btn primary bigdraw" data-act="draw-go" ${ok&&!busy?'':'disabled'}>${svg('<path d="M4 4l5 5M20 4l-5 5M4 20l5-5M20 20l-5-5M12 8v8M8 12h8"/>',24,2.4)}${teams.length&&!busy?'إعادة القرعة':'اسحب القرعة'}</button>
+    ${!ok?`<div class="hint" style="text-align:center;color:var(--coral)">${att.length<4?'يلزم 4 لاعبين على الأقل.':'العدد '+att.length+' فردي، أضف لاعباً أو أخرج لاعباً ليصبح زوجياً.'}</div>`:''}
+    ${teams.length&&!busy?`<button class="btn ghost" data-act="draw-reset">مسح القرعة</button>`:''}</div>`;
+  return h;
+}
+
+/* ----- الليلة (إدخال المواجهات) ----- */
+function matchCard(m,i){
+  const aw=m.sa>m.sb,bw=m.sb>m.sa;
+  const side=(t,s,w)=>`<div class="side ${w?'win':''}"><div class="who">${pair(t)}<span class="names">${esc(t.join(' + '))}</span></div><div class="score n">${s}</div></div>`;
+  return `<div class="mcard"><div class="mhead"><span class="t">المواجهة ${i+1}</span><span><button class="icon" data-act="edit-match" data-i="${i}" aria-label="تعديل المواجهة ${i+1}">${IC.edit}</button><button class="icon" data-act="del-match" data-i="${i}" aria-label="حذف المواجهة ${i+1}">${IC.trash}</button></span></div>${side(m.a,m.sa,aw)}${side(m.b,m.sb,bw)}</div>`;
+}
+const matchWL=m=>m.sa>=m.sb?{W:m.a,L:m.b,hi:m.sa,lo:m.sb}:{W:m.b,L:m.a,hi:m.sb,lo:m.sa};
+function qPanel(d){
+  const q=S.q,pool=d.attendees.length?d.attendees:[];
+  const box=(k,label,cls)=>`<div class="qbox ${cls}"><div class="ql">${label}</div>`+[0,1].map(i=>{const n=q[k][i];return n?`<span class="qs on">${avatar(n,30)}${esc(n)}</span>`:`<span class="qs">— اختر —</span>`}).join('')+`</div>`;
+  const last=d.matches[d.matches.length-1];
+  const ready=q.w.length===2&&q.l.length===2;
+  let h=`<div class="sec"><div class="sec-h"><h2>إضافة كيم</h2><span class="sub">اضغط الأسماء: أول اثنين الفائزان، والتاليان الخاسران</span></div><div class="qpanel">
+    <div class="qrow">${box('w','الفوز','w')}${box('l','الخسارة','l')}</div>`;
+  if(!pool.length)h+=`<div class="hint" style="margin-top:10px">اختر الحاضرين من القائمة أعلاه أولاً.</div>`;
+  else h+=`<div class="att" style="margin-top:12px">`+pool.map(n=>`<button class="attb ${q.w.includes(n)?'w':q.l.includes(n)?'l':''}" data-act="q-pick" data-name="${esc(n)}">${avatar(n,30)}${esc(n)}</button>`).join('')+`</div>`;
+  if(S.draw.teams.length)h+=`<div class="qquick"><span class="hint" style="align-self:center">فرق القرعة:</span>`+S.draw.teams.map((t,i)=>`<button data-act="q-duo" data-i="${i}">${i+1}: ${esc(t.join(' + '))}</button>`).join('')+`</div>`;
+  h+=`<div class="qctl"><div class="qstep"><button data-act="q-step" data-d="-1" aria-label="أنقص">−</button><b>${q.n}</b><button data-act="q-step" data-d="1" aria-label="زِد">+</button></div>
+    <button class="btn primary" data-act="q-add" ${ready?'':'disabled'} style="flex:1">${IC.plus}إضافة ${q.n>1?'('+q.n+' كيمات)':'(كيم واحد)'}</button></div>
+    <div class="hint" style="margin-top:6px">العدد = كم كيم فاز بها هذان الفائزان على هذين الخاسرين.</div>`;
+  const quick=[];
+  if(last){const m=matchWL(last);quick.push(`<button data-act="q-same-last">نفس الفريقين</button>`,`<button data-act="q-swap-last">عكس: الخاسر يصير فائزاً</button>`)}
+  if(q.w.length||q.l.length)quick.push(`<button data-act="q-clear" style="color:var(--coral)">مسح الاختيار</button>`);
+  if(quick.length)h+=`<div class="qquick">${quick.join('')}</div>`;
+  return h+`</div></div>`;
+}
+function paperTable(d,kims){
+  let h=`<div class="sec"><div class="sec-h"><h2>ورقة الكيمات</h2><span class="sub">${d.matches.length} صف · ${kimTxt(kims)}</span></div>`;
+  if(!d.matches.length)return h+`<div class="empty">لا توجد صفوف بعد. أضف أول كيم من الأعلى كما تكتبه على الورقة.</div><button class="btn dash" data-act="add-match" style="margin-top:10px">${IC.plus}إدخال متقدم</button></div>`;
+  h+=`<div class="paper"><div class="ph"><span>#</span><span>الفوز</span><span>الخسارة</span><span></span></div>`+d.matches.map((m,i)=>{
+    const {W,L,hi,lo}=matchWL(m);
+    return `<div class="prow"><span class="pno">${i+1}</span>
+      <button class="pcell" data-act="edit-match" data-i="${i}">${pair(W,26)}<span>${esc(W.join(' × '))}</span></button>
+      <button class="pcell l" data-act="edit-match" data-i="${i}">${pair(L,26)}<span>${esc(L.join(' × '))}</span></button>
+      <span class="pend"><span class="pcount">${lo?hi+'-'+lo:hi>1?'×'+hi:''}</span><button class="icon" data-act="del-match" data-i="${i}" aria-label="حذف الصف ${i+1}" style="width:34px;height:34px">${IC.trash}</button></span></div>`}).join('')+`</div>
+    <button class="btn dash" data-act="add-match" style="margin-top:10px">${IC.plus}إدخال متقدم (نتيجة للطرفين)</button></div>`;
+  return h;
+}
+function rRecord(){
+  const d=S.draft,editing=!!d.id;
+  const pool=allNames();
+  const T=tally(d.matches),sumW=T.reduce((a,x)=>a+x.w,0),sumL=T.reduce((a,x)=>a+x.l,0),kims=d.matches.reduce((a,m)=>a+m.sa+m.sb,0);
+  let h=`<div class="eyebrow"><span class="tag">${editing?'تعديل ليلة':'تسجيل الليلة'}</span><span class="sub">${seasonLabel(seasonOf(d.date))}</span></div>
+    <h2 style="font-size:28px">ليلة ${esc(weekday(d.date))}</h2>
+    <div class="date">${esc(fmtLong(d.date))}</div>
+    <div style="margin-top:12px"><label class="lbl" for="ndate" style="margin-top:0">تاريخ الليلة</label><input id="ndate" class="field" type="date" value="${esc(d.date)}" data-on="date"></div>`;
+  h+=`<div class="sec"><div class="sec-h"><h2>الحاضرون</h2><span class="sub">${d.attendees.length} لاعبين</span></div><div class="att">`+
+    pool.map(n=>`<button class="attb" data-act="toggle-att" data-name="${esc(n)}" aria-pressed="${d.attendees.includes(n)}">${avatar(n,30)}${esc(n)}</button>`).join('')+
+    `<button class="attb" data-act="player-new" style="color:var(--lime)">${IC.plus}لاعب</button></div>
+    <div class="hint" style="margin-top:8px">اختر من حضر الليلة ليظهروا في قوائم المواجهات.</div></div>`;
+  h+=qPanel(d)+paperTable(d,kims);
+  if(T.length){
+    h+=`<div class="sec"><div class="sec-h"><h2>ملخص الليلة</h2></div><div class="tbl">
+      <div class="tr h"><span>اللاعب</span><span class="c">فوز</span><span class="c">خسارة</span><span class="c">الصافي</span></div>`+
+      T.map(x=>`<div class="tr"><span class="nm">${avatar(x.name,30)}${esc(x.name)}</span><span class="c n">${x.w}</span><span class="c n" style="color:var(--soft)">${x.l}</span><span class="c n ${x.net>0?'pos':x.net<0?'neg':''}" style="font-size:24px">${signed(x.net)}</span></div>`).join('')+
+      `<div class="check"><span class="ok">${IC.check}</span><div><div style="font-weight:800;font-size:14px">الأرقام محسوبة تلقائياً من المواجهات</div><div class="hint">مجموع الفوز ${sumW} = مجموع الخسارة ${sumL}. قارنها بما دوّنته على الورقة.</div></div></div></div></div>`;
+  }
+  h+=`<div class="sec" style="display:flex;flex-direction:column;gap:10px"><button class="btn primary" data-act="save-night">${editing?'حفظ التعديلات':'حفظ الليلة'}</button>
+    ${editing?`<button class="btn ghost" data-act="cancel-edit">إلغاء التعديل</button>`:(d.matches.length||d.attendees.length?`<button class="btn ghost" data-act="clear-draft">مسح المسودة</button>`:'')}
+    <div class="hint" style="text-align:center">${S.mode==='live'?'يُحفظ في قاعدة البيانات (مجموعة v2_nights) وتتحدث الأرقام عند كل من يفتح الموقع.':'وضع تجريبي: يُحفظ على هذا الجهاز فقط ولا يلمس بياناتك الحقيقية.'}</div></div>`;
+  const nights=S.nights.filter(n=>seasonOf(n.date)===nowSeason()).slice().reverse();
+  if(nights.length){
+    h+=`<div class="sec"><div class="sec-h"><h2>الليالي المسجّلة</h2><span class="sub">الموسم ${nowSeason()}</span></div><div class="list">`+
+      nights.map(n=>`<div class="card" style="padding:12px 14px;display:flex;align-items:center;gap:10px"><div style="flex:1"><div style="font-weight:800;font-size:15px">${esc(fmtShort(n.date))} · ${esc(n.date)}</div><div class="hint">${matchTxt(n.matches.length)} · ${n.players.length} لاعبين</div></div>
+        <button class="btn sm ghost" data-act="edit-night" data-id="${esc(n.id)}" style="min-height:44px">تعديل</button><button class="icon" data-act="del-night" data-id="${esc(n.id)}" aria-label="حذف الليلة">${IC.trash}</button></div>`).join('')+`</div></div>`;
+  }
+  return h;
+}
+
+
+/* ----- الإدارة ----- */
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('dl2:'+t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const locked=()=>S.mode==='live'&&!S.user;
+function rAdmin(){
+  let h=`<div class="eyebrow"><span class="tag">الإدارة</span><span class="sub">${S.mode==='live'?'مباشر · Firebase':'تجريبي · على هذا الجهاز'}</span></div><h1>لوحة التحكم</h1>`;
+  if(locked())return h+`<div class="card" style="padding:18px;margin-top:14px"><div class="lbl" style="margin-top:0">دخول المدير</div>
+    <label class="lbl" for="lemail">البريد الإلكتروني</label><input id="lemail" class="field" type="email" dir="ltr" autocomplete="username" inputmode="email" placeholder="name@example.com">
+    <label class="lbl" for="lpass">كلمة المرور</label><input id="lpass" class="field" type="password" dir="ltr" autocomplete="current-password" placeholder="••••••••">
+    <button class="btn primary" data-act="login" style="margin-top:14px">دخول</button>
+    <p class="hint">التعديل والتسجيل للمدير فقط. بقية اللاعبين يشاهدون الترتيب والإحصاءات بلا دخول.</p></div>`;
+  const tabs=[['record','تسجيل'],['players','اللاعبون'],['link','الربط'],['season','الموسم']];
+  h+=`<div class="seg scroll" style="margin-top:14px" role="tablist">${tabs.map(([k,l])=>`<button data-act="admin-tab" data-t="${k}" aria-pressed="${S.adminTab===k}">${l}</button>`).join('')}</div><div style="margin-top:6px">`;
+  h+={record:rRecord,players:rAdminPlayers,link:rAdminLink,season:rAdminSeason}[S.adminTab]();
+  return h+'</div>';
+}
+function rAdminPlayers(){
+  const names=allNames();
+  return `<div class="sec"><div class="sec-h"><h2>اللاعبون وصورهم</h2><button class="btn sm primary" data-act="player-new" style="min-height:40px">${IC.plus}إضافة</button></div><div class="list">`+
+    names.map(n=>{const p=S.players.find(x=>x.name===n);return `<div class="row">${avatar(n,50)}<div class="grow"><div class="name">${esc(n)}</div><div class="meta">${p&&p.img?(p.img.startsWith('data:')?'صورة مرفوعة':'صورة برابط'):'بلا صورة'}${p?'':' · غير مسجّل في قائمة اللاعبين'}</div></div>
+      <button class="btn sm ghost" data-act="player-edit" data-name="${esc(n)}">تعديل</button></div>`}).join('')+`</div>
+    <p class="hint" style="margin-top:12px">الاسم لا يُغيَّر بعد الإضافة لأن النتائج السابقة مرتبطة به. يمكنك تغيير الصورة في أي وقت، ويُحذف اللاعب فقط إن لم يكن له سجل.</p></div>`;
+}
+const RULES_TXT=`rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'YOUR_EMAIL@gmail.com';
+    }
+    match /players/{id}      { allow read: if true; allow write: if isAdmin(); }
+    match /game_records/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /v2_nights/{id}    { allow read: if true; allow write: if isAdmin(); }
+    match /v2_meta/{id}      { allow read: if true; allow write: if isAdmin(); }
+  }
+}`;
+function rAdminLink(){
+  const c=FB,d=S.diag;
+  const st=(ok,t)=>`<div class="stat ${ok===true?'ok':ok===false?'bad':''}"><span class="d"></span><span class="grow">${t}</span></div>`;
+  return `<div class="sec"><div class="sec-h"><h2>الربط مع Firebase</h2></div>
+    <div class="lbl" style="margin-top:0">مصدر البيانات</div>
+    <div class="seg"><button data-act="set-mode" data-mode="demo" aria-pressed="${S.mode==='demo'}">تجريبي</button><button data-act="set-mode" data-mode="live" aria-pressed="${S.mode==='live'}">مباشر</button></div>
+    <p class="hint">التجريبي: بيانات على هذا الجهاز فقط. المباشر: يقرأ لاعبيك وسجلاتك القديمة، ويكتب الليالي في v2_nights وv2_meta، وتعديلات اللاعبين وصورهم في مجموعة players.</p>
+    <div class="group"><div class="lbl" style="margin-top:0">المشروع الحالي</div>
+      ${st(null,'المشروع: <b class="n" style="font-size:15px">'+esc(c.projectId)+'</b>')}
+      ${d?d.map(x=>st(x[0],x[1])).join(''):''}
+      <button class="btn ghost" data-act="fb-test" style="margin-top:12px">${d&&d.busy?'جاري الفحص…':'فحص الاتصال والصلاحيات'}</button></div>
+    <div class="group"><div class="lbl" style="margin-top:0">ربط مشروع آخر</div>
+      <textarea id="fbcfg" class="field" spellcheck="false" placeholder='الصق هنا firebaseConfig من لوحة Firebase:
+{ apiKey: "...", authDomain: "...", projectId: "...", storageBucket: "...", messagingSenderId: "...", appId: "..." }'></textarea>
+      <div class="two" style="margin-top:10px"><button class="btn ghost" data-act="fb-save">حفظ الإعداد</button><button class="btn danger" data-act="fb-reset">الافتراضي</button></div>
+      <p class="hint">Firebase Console ← إعدادات المشروع ← تطبيقاتك ← Web ← firebaseConfig. بعد الحفظ شغّل الفحص.</p></div>
+    <div class="group"><div class="lbl" style="margin-top:0">حماية البيانات (قواعد Firestore)</div>
+      <p class="hint">لكي لا يستطيع أحد تغيير النتائج: القراءة للجميع، والكتابة لبريدك أنت فقط. فعّل Authentication ← Email/Password وأنشئ مستخدماً ببريدك، ثم الصق هذه القواعد في Firestore ← Rules (غيّر البريد):</p>
+      <textarea class="field" readonly style="min-height:300px" onclick="this.select()">${esc(RULES_TXT)}</textarea></div></div>`;
+}
+function rAdminSeason(){
+  const cur=nowSeason();
+  return `<div class="sec"><div class="sec-h"><h2>الموسم الحالي ${cur} · ${2025+cur}</h2></div>
+    <div class="stat ok"><span class="d"></span><span class="grow">يبدأ كل موسم تلقائياً في 1 يناير وينتهي في 31 ديسمبر.</span></div>
+    <div class="stat" style="margin-top:8px"><span class="d"></span><span class="grow">الموسم 2 يبدأ يوم 1-1-2027 ويُغلق الموسم 1 تلقائياً، ويُسجَّل متصدّره بطلاً في سجل الأبطال.</span></div>
+    <p class="hint">الموسم 1 (2026) يجمع بياناتك القديمة مع كل ليلة تسجّلها الآن. الليلة تُنسب للموسم حسب تاريخها.</p>
+    <div class="group"><button class="btn ghost" data-act="export">نسخة احتياطية (JSON)</button>
+      ${S.mode==='demo'?`<button class="btn ghost" data-act="reset-demo" style="margin-top:10px">إعادة ضبط البيانات التجريبية</button>`:''}</div>
+    ${S.mode==='live'&&S.user?`<div class="group"><div class="lbl" style="margin-top:0">الحساب</div><div class="stat ok"><span class="d"></span><span class="grow" style="direction:ltr;text-align:right">${esc(S.user.email||'')}</span></div><button class="btn ghost" data-act="logout" style="margin-top:10px">تسجيل الخروج</button></div>`:''}</div>`;
+}
+
+/* =====================================================================
+   النافذة السفلية: مواجهة / لاعب / تتويج
+   ===================================================================== */
+function openSheet(s){SH=s;$('#sheet').classList.remove('hidden');renderSheet()}
+function closeSheetIf(){if(SH&&SH.type==='champ')closeSheet()}
+function closeSheet(){SH=null;$('#sheet').classList.add('hidden');$('#sheetBody').innerHTML=''}
+function renderSheet(){
+  const b=$('#sheetBody');
+  if(SH.type==='match')b.innerHTML=sheetMatch();
+  else if(SH.type==='player')b.innerHTML=sheetPlayer();
+  else if(SH.type==='share')b.innerHTML=sheetShare();
+  else if(SH.type==='champ')b.innerHTML=sheetChamp();
+}
+function resTxt(){
+  const A1=[SH.a0,SH.a1].filter(Boolean).join(' + ')||'الفريق الأول',B1=[SH.b0,SH.b1].filter(Boolean).join(' + ')||'الفريق الثاني';
+  if(SH.sa===0&&SH.sb===0)return '';
+  if(SH.sa===SH.sb)return 'تعادل '+SH.sa+' - '+SH.sb;
+  return SH.sa>SH.sb?`فاز ${esc(A1)} ${SH.sa} - ${SH.sb}`:`فاز ${esc(B1)} ${SH.sb} - ${SH.sa}`;
+}
+function sheetMatch(){
+  const d=S.draft,pool=d.attendees.length?[...d.attendees]:allNames();
+  ['a0','a1','b0','b1'].forEach(k=>{if(SH[k]&&!pool.includes(SH[k]))pool.push(SH[k])});
+  const chosen=['a0','a1','b0','b1'].map(k=>SH[k]).filter(Boolean);
+  const sel=(k,label)=>`<select class="field" data-on="sel" data-k="${k}" aria-label="${label}"><option value="">— ${label} —</option>`+
+    pool.map(n=>`<option value="${esc(n)}" ${SH[k]===n?'selected':''} ${chosen.includes(n)&&SH[k]!==n?'disabled':''}>${esc(n)}</option>`).join('')+`</select>`;
+  const step=(side)=>`<div class="stepper"><button data-act="step" data-side="${side}" data-d="-1" aria-label="إنقاص">−</button><output>${SH['s'+side]}</output><button data-act="step" data-side="${side}" data-d="1" aria-label="زيادة">+</button></div>`;
+  return `<h2>${SH.i==null?'مواجهة جديدة':'تعديل المواجهة '+(SH.i+1)}</h2>
+    ${SH.i==null&&d.matches.length?`<button class="btn sm ghost" data-act="copy-last" style="width:100%">نسخ الثنائيين من آخر مواجهة</button>`:''}
+    <div class="team"><div class="lbl" style="margin-top:0">الفريق الأول · عدد الكيمات التي فازوا بها</div><div class="two">${sel('a0','اللاعب 1')}${sel('a1','اللاعب 2')}</div>${step('a')}</div>
+    <div class="vs">VS</div>
+    <div class="team" style="margin-top:8px"><div class="lbl" style="margin-top:0">الفريق الثاني · عدد الكيمات التي فازوا بها</div><div class="two">${sel('b0','اللاعب 3')}${sel('b1','اللاعب 4')}</div>${step('b')}</div>
+    <div class="reslt">${resTxt()}</div>
+    <div class="hint" style="text-align:center">الفريق الذي يبقى عدّاده 0 يُحسب خاسراً بعدد كيمات الفائز.</div>
+    <div class="acts"><button class="btn ghost" data-act="sheet-close">إلغاء</button><button class="btn primary" data-act="match-save">${SH.i==null?'إضافة':'حفظ'}</button></div>`;
+}
+function sheetPlayer(){
+  const edit=SH.edit;
+  return `<h2>${edit?'تعديل لاعب':'لاعب جديد'}</h2><div class="pform">
+    <div class="prev"><span class="av" style="--s:84px">${SH.img?`<img src="${esc(SH.img)}" alt="" onerror="this.remove()">`:''}</span>
+      <div style="display:flex;flex-direction:column;gap:8px"><label class="filebtn">اختيار صورة من الجهاز<input type="file" accept="image/*" data-on="pfile"></label>
+      ${SH.img?`<button class="btn sm ghost" data-act="p-noimg" style="min-height:40px">إزالة الصورة</button>`:''}</div></div>
+    <label class="lbl" for="pname" style="margin-top:0">الاسم</label>
+    <input id="pname" class="field" value="${esc(SH.name)}" data-on="pname" ${edit?'disabled':''} placeholder="اسم اللاعب">
+    <label class="lbl" for="purl">أو رابط صورة</label>
+    <input id="purl" class="field" dir="ltr" value="${esc(SH.img&&!SH.img.startsWith('data:')?SH.img:'')}" data-on="purl" placeholder="https://…" inputmode="url"></div>
+    <div class="acts"><button class="btn ghost" data-act="sheet-close">إلغاء</button><button class="btn primary" data-act="p-save">${SH.busy?'جاري الحفظ…':'حفظ'}</button></div>
+    ${edit&&!usedName(SH.name)?`<button class="btn danger" data-act="p-del" style="margin-top:10px">حذف اللاعب</button>`:''}`;
+}
+const usedName=n=>S.legacy.some(r=>r.name===n)||S.nights.some(x=>x.matches.some(m=>[...m.a,...m.b].includes(n)));
+function resizeImg(file,px=256){
+  return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();
+    im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=px;const x=c.getContext('2d');const m=Math.min(im.width,im.height);
+      x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,px,px);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.82))};
+    im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('تعذّر قراءة الصورة'))};im.src=u})}
+function sheetShare(){
+  return `<h2>صورة الترتيب</h2><img src="${SH.url}" alt="صورة الترتيب" style="width:100%;border-radius:14px;border:1px solid var(--line)">
+    <div class="acts"><button class="btn ghost" data-act="img-save">حفظ</button><button class="btn primary" data-act="img-share">مشاركة</button></div><button class="btn ghost" data-act="sheet-close" style="margin-top:10px">إغلاق</button>`;
+}
+function loadImg(url){return new Promise(res=>{if(!url)return res(null);const im=new Image();im.crossOrigin='anonymous';const t=setTimeout(()=>res(null),6000);im.onload=()=>{clearTimeout(t);res(im)};im.onerror=()=>{clearTimeout(t);res(null)};im.src=url})}
+async function buildStandingsImage(sn){
+  const rows=computeSeason(sn).rows;
+  try{await Promise.all([document.fonts.load('900 40px Tajawal'),document.fonts.load('700 30px Tajawal'),document.fonts.load('800 60px "Barlow Condensed"')])}catch{}
+  const imgs={};await Promise.all(rows.slice(0,14).map(async r=>{const p=S.players.find(x=>x.name===r.name);imgs[r.name]=await loadImg(p&&p.img)}));
+  const W=1080,list=rows.slice(3,14),H=Math.max(1350,900+list.length*96+110);
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.direction='rtl';
+  const F='Tajawal,system-ui,sans-serif',N='"Barlow Condensed",Tajawal,sans-serif';
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0D1424');g.addColorStop(1,'#0A0D14');x.fillStyle=g;x.fillRect(0,0,W,H);
+  const gl=x.createRadialGradient(W/2,380,0,W/2,380,520);gl.addColorStop(0,'rgba(198,255,61,.16)');gl.addColorStop(1,'rgba(198,255,61,0)');x.fillStyle=gl;x.fillRect(0,0,W,H);
+  const rr=(a,b,w,h,r,f,st)=>{x.beginPath();x.roundRect(a,b,w,h,r);if(f){x.fillStyle=f;x.fill()}if(st){x.strokeStyle=st;x.lineWidth=2;x.stroke()}};
+  const T=(t,a,b,font,col,al='center')=>{x.font=font;x.fillStyle=col;x.textAlign=al;x.direction=/^[\d\s+\-−]+$/.test(t)?'ltr':'rtl';x.fillText(t,a,b);x.direction='rtl'};
+  const av=(name,cx,cy,r,ring)=>{
+    x.save();x.beginPath();x.arc(cx,cy,r,0,7);x.closePath();x.fillStyle='#1B2740';x.fill();x.clip();
+    const im=imgs[name];
+    if(im){const m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,cx-r,cy-r,2*r,2*r)}
+    else{x.fillStyle='#8B95A7';x.beginPath();x.arc(cx,cy-r*.18,r*.34,0,7);x.fill();x.beginPath();x.arc(cx,cy+r*.95,r*.62,0,7);x.fill()}
+    x.restore();x.beginPath();x.arc(cx,cy,r+(ring.w||4)/2,0,7);x.lineWidth=ring.w||4;x.strokeStyle=ring.c;x.stroke();
+  };
+  rr(940,70,70,70,18,'#C6FF3D');
+  x.fillStyle='#0A0D14';x.beginPath();x.roundRect(962,86,26,38,6);x.fill();x.fillStyle='#C6FF3D';x.fillRect(962,104,26,3);
+  T('دوري الدومنة',920,112,'900 54px '+F,'#F4F6FA','right');
+  T('الموسم '+sn+' · '+(2025+sn)+' · بصافي النقاط',1010,196,'700 30px '+F,'#8B95A7','right');
+  const cfg=[[0,540,230,110,'#C6FF3D','#22331A','#121C12','#C6FF3D'],[1,270,180,82,'#C9D1DE','#1E2A42','#111827','#C9D1DE'],[2,810,150,82,'#E0A15A','#2B2230','#15121C','#E0A15A']];
+  const base=850;
+  const bm=x.createLinearGradient(0,230,0,base);bm.addColorStop(0,'rgba(198,255,61,.22)');bm.addColorStop(1,'rgba(198,255,61,0)');
+  x.fillStyle=bm;x.beginPath();x.moveTo(470,230);x.lineTo(610,230);x.lineTo(840,base);x.lineTo(240,base);x.closePath();x.fill();
+  cfg.forEach(([i,cx,h,r,ring,c1,c2,rc])=>{
+    const p=rows[i];if(!p)return;const top=base-h;
+    const bg=x.createLinearGradient(0,top,0,base);bg.addColorStop(0,c1);bg.addColorStop(1,c2);
+    x.beginPath();x.roundRect(cx-125,top,250,h,[18,18,0,0]);x.fillStyle=bg;x.fill();x.strokeStyle=ring+'66';x.lineWidth=2;x.stroke();
+    T(String(i+1),cx,top+88,'800 88px '+N,rc);
+    T((p.net>0?'+':'')+p.net,cx,top+h-22,'800 46px '+N,p.net>0?'#C6FF3D':p.net<0?'#FF6B7A':'#F4F6FA');
+    const nm=p.name.length>9?p.name.slice(0,9)+'…':p.name;
+    T(nm,cx,top-52,'900 '+(i===0?'46':'40')+'px '+F,'#F4F6FA');
+    T(p.w+' فوز · '+p.l+' خسارة',cx,top-14,'600 26px '+F,'#8B95A7');
+    const acy=top-52-46-r-(i===0?6:0);
+    av(p.name,cx,acy,r,{c:ring,w:i===0?8:5});
+    x.beginPath();x.arc(cx,acy+r+2,i===0?24:20,0,7);x.fillStyle=ring;x.fill();x.lineWidth=5;x.strokeStyle='#0A0D14';x.stroke();
+    T(String(i+1),cx,acy+r+(i===0?12:9),'800 '+(i===0?'30':'26')+'px '+N,'#0A0D14');
+    if(i===0){x.fillStyle='#C6FF3D';const y0=top-52-46-2*r-34;x.beginPath();x.moveTo(cx-24,y0+22);x.lineTo(cx-30,y0);x.lineTo(cx-12,y0+10);x.lineTo(cx,y0-8);x.lineTo(cx+12,y0+10);x.lineTo(cx+30,y0);x.lineTo(cx+24,y0+22);x.closePath();x.fill()}
+  });
+  x.fillStyle='rgba(198,255,61,.5)';x.fillRect(90,base,W-180,4);
+  list.forEach((r,k)=>{
+    const y=base+50+k*96;rr(60,y,960,82,18,'#121826','#1F2A3D');
+    T(String(k+4),1000,y+56,'800 44px '+N,'#8B95A7','right');
+    av(r.name,925,y+41,30,{c:'#2C3C5C',w:3});
+    T(r.name,880,y+54,'800 36px '+F,'#F4F6FA','right');
+    T(r.w+' - '+r.l,420,y+54,'700 30px '+N,'#8B95A7','center');
+    T((r.net>0?'+':'')+r.net,110,y+57,'800 46px '+N,r.net>0?'#C6FF3D':r.net<0?'#FF6B7A':'#F4F6FA','left');
+  });
+  T(new Date().toLocaleDateString('ar-u-nu-latn',{day:'numeric',month:'long',year:'numeric'}),W/2,H-50,'600 26px '+F,'#8B95A7');
+  return new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('تعذّر إنشاء الصورة')),'image/png'));
+}
+function sheetChamp(){
+  return `<div class="champ"><div class="sub">بطل الموسم ${SH.season}</div><div style="margin:18px 0">${avatar(SH.name,110)}</div>
+    <div style="font-weight:900;font-size:40px;line-height:1.1">${esc(SH.name)}</div>
+    <div class="n pos" style="font-size:60px;line-height:1.1;margin-top:6px">${signed(SH.net)}</div>
+    <div class="hint" style="margin-top:6px">${SH.w} فوز · ${SH.l} خسارة</div></div>
+    <div class="acts"><button class="btn primary" data-act="sheet-close">موسم جديد، حظاً موفقاً</button></div>`;
+}
+
+/* =====================================================================
+   الأحداث
+   ===================================================================== */
+const A={
+  nav(t,e){e.preventDefault();go(t.dataset.page)},
+  settings(){go('admin')},
+  'sheet-close'(){closeSheet()},
+  season(t){S.viewSeason=+t.dataset.s;render()},
+  player(t){S.viewPlayer=t.dataset.name;go('player')},
+  back(){go(S.backTo||'standings')},
+
+  'toggle-att'(t){
+    if(S.draw.busy)return;
+    if(S.page==='draw'&&S.draw.teams.length){S.draw.teams=[];S.draw.done={};saveDraw()}
+    const n=t.dataset.name,a=S.draft.attendees,i=a.indexOf(n);
+    if(i>-1)a.splice(i,1);else a.push(n);
+    saveDraft();render();
+  },
+  async 'share-img'(){
+    toast('جاري تجهيز الصورة…');
+    try{const blob=await buildStandingsImage(curSeason());
+      openSheet({type:'share',blob,url:URL.createObjectURL(blob),sn:curSeason()})}
+    catch(err){console.error(err);toast('تعذّر إنشاء الصورة: '+(err.message||err),true)}
+  },
+  async 'img-share'(){
+    const file=new File([SH.blob],'ترتيب-الدومنة.png',{type:'image/png'});
+    try{
+      if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],title:'ترتيب دوري الدومنة'});
+      else{A['img-save']();toast('المتصفح لا يدعم المشاركة المباشرة، حُفظت الصورة')}
+    }catch(err){if(err.name!=='AbortError')toast('تعذّرت المشاركة: '+err.message,true)}
+  },
+  'img-save'(){const a=document.createElement('a');a.href=SH.url;a.download='ترتيب-الدومنة-'+today()+'.png';a.click()},
+  'att-clear'(){if(S.draw.busy)return;S.draft.attendees=[];saveDraft();render()},
+  'q-pick'(t){
+    const n=t.dataset.name,q=S.q;
+    if(q.w.includes(n))q.w=q.w.filter(x=>x!==n);
+    else if(q.l.includes(n))q.l=q.l.filter(x=>x!==n);
+    else if(q.w.length<2)q.w.push(n);
+    else if(q.l.length<2)q.l.push(n);
+    else return toast('الفريقان مكتملان، اضغط إضافة',true);
+    render();
+  },
+  'q-step'(t){S.q.n=Math.max(1,Math.min(99,S.q.n+(+t.dataset.d)));render()},
+  'q-clear'(){S.q.w=[];S.q.l=[];S.q.n=1;render()},
+  'q-duo'(t){
+    const team=S.draw.teams[+t.dataset.i];if(!team)return;const q=S.q;
+    const clash=x=>team.some(n=>x.includes(n));
+    if(!q.w.length&&!clash(q.l))q.w=[...team];
+    else if(!q.l.length&&!clash(q.w))q.l=[...team];
+    else return toast('هذا الفريق مستخدم أو الخانتان ممتلئتان',true);
+    render();
+  },
+  'q-same-last'(){const m=S.draft.matches[S.draft.matches.length-1];if(!m)return;const {W,L}=matchWL(m);S.q.w=[...W];S.q.l=[...L];S.q.n=1;render()},
+  'q-swap-last'(){const m=S.draft.matches[S.draft.matches.length-1];if(!m)return;const {W,L}=matchWL(m);S.q.w=[...L];S.q.l=[...W];S.q.n=1;render()},
+  'q-add'(){
+    const q=S.q;if(q.w.length!==2||q.l.length!==2)return;
+    S.draft.matches.push({a:[...q.w],b:[...q.l],sa:q.n,sb:0});
+    [...q.w,...q.l].forEach(n=>{if(!S.draft.attendees.includes(n))S.draft.attendees.push(n)});
+    S.q={w:[],l:[],n:1};saveDraft();render();toast('أُضيف الصف '+S.draft.matches.length+' ✓');
+  },
+  'add-match'(){openSheet({type:'match',i:null,a0:'',a1:'',b0:'',b1:'',sa:0,sb:0})},
+  'edit-match'(t){const i=+t.dataset.i,m=S.draft.matches[i];openSheet({type:'match',i,a0:m.a[0],a1:m.a[1],b0:m.b[0],b1:m.b[1],sa:m.sa,sb:m.sb})},
+  'del-match'(t){
+    const i=+t.dataset.i;if(!confirm('حذف المواجهة '+(i+1)+'؟'))return;
+    S.draft.matches.splice(i,1);saveDraft();render();
+  },
+  step(t){const k='s'+t.dataset.side;SH[k]=Math.max(0,Math.min(99,SH[k]+(+t.dataset.d)));renderSheet()},
+  'copy-last'(){const m=S.draft.matches[S.draft.matches.length-1];Object.assign(SH,{a0:m.a[0],a1:m.a[1],b0:m.b[0],b1:m.b[1],sa:0,sb:0});renderSheet()},
+  'match-save'(){
+    const p=[SH.a0,SH.a1,SH.b0,SH.b1];
+    if(p.some(x=>!x))return toast('اختر اللاعبين الأربعة',true);
+    if(new Set(p).size<4)return toast('لا يمكن تكرار لاعب في المواجهة',true);
+    if(SH.sa+SH.sb===0)return toast('أدخل نتيجة المواجهة',true);
+    const m={a:[SH.a0,SH.a1],b:[SH.b0,SH.b1],sa:SH.sa,sb:SH.sb};
+    if(SH.i==null)S.draft.matches.push(m);else S.draft.matches[SH.i]=m;
+    p.forEach(n=>{if(!S.draft.attendees.includes(n))S.draft.attendees.push(n)});
+    if(SH.mkey!=null){S.draw.done[SH.mkey]=true;saveDraw();toast('أُضيفت إلى ليلة التسجيل ✓')}
+    saveDraft();closeSheet();render();
+  },
+  async 'save-night'(){
+    const d=S.draft;
+    if(!d.matches.length)return toast('أضف مواجهة واحدة على الأقل',true);
+    if(!d.date)return toast('اختر تاريخ الليلة',true);
+    const season=seasonOf(d.date);
+    const dup=S.nights.find(n=>n.date===d.date&&seasonOf(n.date)===season&&n.id!==d.id);
+    if(dup&&!confirm('توجد ليلة مسجّلة بنفس التاريخ. هل تريد حفظ هذه كليلة إضافية؟'))return;
+    const players=[...new Set([...d.attendees,...d.matches.flatMap(m=>[...m.a,...m.b])])];
+    try{
+      await Data.saveNight({id:d.id,date:d.date,season,players,matches:d.matches});
+      S.draft=newDraft();saveDraft();S.draw={teams:[],done:{},busy:false,pending:null};saveDraw();toast('تم حفظ الليلة ✓');
+      S.viewSeason=null;go('standings');
+    }catch(err){console.error(err);toast('تعذّر الحفظ: '+(err.code||err.message),true)}
+  },
+  'clear-draft'(){if(!confirm('مسح المسودة الحالية؟'))return;S.draft=newDraft();saveDraft();render()},
+  'cancel-edit'(){S.draft=newDraft();saveDraft();render()},
+  'edit-night'(t){
+    const n=S.nights.find(x=>x.id===t.dataset.id);if(!n)return;
+    S.draft={id:n.id,date:n.date,season:n.season,attendees:[...n.players],matches:clone(n.matches)};
+    saveDraft();window.scrollTo(0,0);render();
+  },
+  async 'del-night'(t){
+    const n=S.nights.find(x=>x.id===t.dataset.id);if(!n||!confirm('حذف ليلة '+n.date+' نهائياً؟'))return;
+    try{await Data.deleteNight(n.id);if(S.draft.id===n.id){S.draft=newDraft();saveDraft()}toast('تم الحذف');render()}
+    catch(err){toast('تعذّر الحذف: '+(err.code||err.message),true)}
+  },
+
+
+  'admin-tab'(t){S.adminTab=t.dataset.t;render()},
+  async login(){
+    const e=(($('#lemail')||{}).value||'').trim(),p=($('#lpass')||{}).value||'';
+    if(!e||!p)return toast('اكتب البريد وكلمة المرور',true);
+    try{const {au,auth}=await fbInit();await withTimeout(au.signInWithEmailAndPassword(auth,e,p));toast('تم الدخول ✓')}
+    catch(err){toast(/invalid|wrong|credential|user-not-found/.test(err.code||'')?'البريد أو كلمة المرور غير صحيحة':'تعذّر الدخول: '+(err.code||err.message),true)}
+  },
+  async logout(){try{const {au,auth}=await fbInit();await au.signOut(auth);toast('تم تسجيل الخروج')}catch(err){toast('تعذّر: '+err.message,true)}},
+
+  'player-new'(){openSheet({type:'player',edit:false,name:'',img:'',busy:false})},
+  'player-edit'(t){const n=t.dataset.name,p=S.players.find(x=>x.name===n);openSheet({type:'player',edit:true,name:n,img:p?p.img:'',busy:false})},
+  'p-noimg'(){SH.img='';renderSheet()},
+  async 'p-save'(){
+    if(SH.busy)return;
+    const name=(SH.name||'').trim();if(!name)return toast('اكتب اسم اللاعب',true);
+    if(!SH.edit&&allNames().includes(name))return toast('اللاعب موجود مسبقاً',true);
+    SH.busy=true;renderSheet();
+    try{await Data.savePlayer({name,img:SH.img});
+      if(!SH.edit&&!S.draft.attendees.includes(name)){S.draft.attendees.push(name);saveDraft()}
+      closeSheet();toast('تم الحفظ ✓');render()}
+    catch(err){console.error(err);SH.busy=false;renderSheet();toast('تعذّر الحفظ: '+(err.code||err.message),true)}
+  },
+  async 'p-del'(){
+    if(!confirm('حذف اللاعب '+SH.name+'؟'))return;
+    try{await Data.deletePlayer(SH.name);S.draft.attendees=S.draft.attendees.filter(x=>x!==SH.name);saveDraft();closeSheet();toast('تم الحذف');render()}
+    catch(err){toast('تعذّر الحذف: '+(err.code||err.message),true)}
+  },
+
+  async 'draw-go'(){
+    const D=S.draw,att=S.draft.attendees;
+    if(D.busy||att.length<4||att.length%2)return;
+    if(D.teams.length&&!confirm('إعادة القرعة؟ ستُمسح الفرق الحالية.'))return;
+    const res=pickTeams(att,D.teams);
+    D.busy=true;D.pending=res;D.done={};render();
+    const slots=[...document.querySelectorAll('[data-slot]')];
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finals=res.flat();
+    const tick=setInterval(()=>slots.forEach(el=>{if(!el.dataset.lock)el.textContent=att[rnd(att.length)]}),reduce?9999:70);
+    for(let i=0;i<slots.length;i++){
+      await new Promise(r=>setTimeout(r,reduce?0:(i===0?900:480)));
+      const el=slots[i];el.dataset.lock='1';el.textContent=finals[i];el.classList.add('lockpop');
+      if(navigator.vibrate)try{navigator.vibrate(18)}catch{}
+    }
+    clearInterval(tick);
+    await new Promise(r=>setTimeout(r,reduce?0:450));
+    D.teams=res;D.busy=false;D.pending=null;saveDraw();render();
+  },
+  'draw-record'(t){
+    const a=+t.dataset.a,b=+t.dataset.b,T=S.draw.teams;if(!T[a]||!T[b])return;
+    openSheet({type:'match',i:null,mkey:a+'-'+b,a0:T[a][0],a1:T[a][1],b0:T[b][0],b1:T[b][1],sa:0,sb:0});
+  },
+  'draw-reset'(){if(!confirm('مسح فرق القرعة الحالية؟'))return;S.draw.teams=[];S.draw.done={};saveDraw();render()},
+
+  async 'fb-test'(){
+    S.diag=[[null,'جاري الفحص…']];S.diag.busy=true;render();
+    const out=[];
+    try{
+      const {fs,db}=await fbInit();
+      const rd=async(col)=>{try{const q=await withTimeout(fs.getDocs(fs.collection(db,col)));out.push([true,`قراءة ${col}: ${q.size} سجل`])}catch(e){out.push([false,`قراءة ${col}: ${e.code==='permission-denied'?'مرفوض من القواعد':(e.code||e.message)}`])}};
+      await rd('players');await rd('game_records');await rd('v2_nights');
+      try{await withTimeout(fs.setDoc(fs.doc(db,'v2_meta','ping'),{t:new Date().toISOString()}));out.push([true,'الكتابة في v2_meta: مسموحة'])}
+      catch(e){out.push([false,`الكتابة في v2_meta: ${e.code==='permission-denied'?'مرفوضة من القواعد':(e.code||e.message)}`])}
+    }catch(e){out.push([false,'تعذّر الاتصال: '+(e.code||e.message)])}
+    S.diag=out;render();
+  },
+  'fb-save'(){
+    const txt=($('#fbcfg')||{}).value||'',o={};
+    ['apiKey','authDomain','projectId','storageBucket','messagingSenderId','appId','measurementId'].forEach(k=>{const m=txt.match(new RegExp('["\']?'+k+'["\']?\\s*:\\s*["\']([^"\']+)["\']'));if(m)o[k]=m[1]});
+    if(!o.apiKey||!o.projectId||!o.appId)return toast('لم أجد apiKey وprojectId وappId في النص',true);
+    LS.set('dl2_fbcfg',o);toast('حُفظ الإعداد. جارٍ إعادة التحميل…');setTimeout(()=>{location.hash='admin';location.reload()},700);
+  },
+  'fb-reset'(){try{localStorage.removeItem('dl2_fbcfg')}catch{}toast('عدنا للإعداد الافتراضي');setTimeout(()=>{location.hash='admin';location.reload()},600)},
+
+  'set-mode'(t){
+    const m=t.dataset.mode;if(m===S.mode)return;
+    LS.set('dl2_mode',m);location.hash='admin';location.reload();
+  },
+  export(){
+    const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),meta:S.meta,nights:S.nights},null,2)],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='domino-league-'+today()+'.json';a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  },
+  'reset-demo'(){if(!confirm('إعادة البيانات التجريبية إلى حالتها الأولى؟'))return;localStorage.removeItem('dl2_demo');localStorage.removeItem('dl2_draft_demo');localStorage.removeItem('dl2_draw_demo');location.reload()}
+};
+document.addEventListener('click',e=>{
+  if(e.target.id==='sheet'){closeSheet();return}
+  const t=e.target.closest('[data-act]');if(!t)return;
+  const f=A[t.dataset.act];if(f)f(t,e);
+});
+document.addEventListener('change',e=>{
+  const t=e.target,on=t.dataset&&t.dataset.on;
+  if(on==='date'){S.draft.date=t.value;saveDraft();render()}
+  else if(on==='sel'&&SH){SH[t.dataset.k]=t.value;renderSheet()}
+  else if(on==='purl'&&SH){SH.img=t.value.trim();renderSheet()}
+  else if(on==='pfile'&&SH&&t.files&&t.files[0]){
+    resizeImg(t.files[0]).then(u=>{SH.img=u;renderSheet()}).catch(err=>toast(err.message,true));
+  }
+});
+document.addEventListener('input',e=>{
+  const t=e.target,on=t.dataset&&t.dataset.on;
+  if(on==='pname'&&SH)SH.name=t.value;
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&SH)closeSheet()});
+
+/* ---------- الإقلاع ---------- */
+async function boot(){
+  const d=LS.get('dl2_draft_'+S.mode,null);
+  S.draft=d&&Array.isArray(d.matches)&&Array.isArray(d.attendees)?d:newDraft();
+  const h=location.hash.replace('#','');if(['standings','stats','players','draw','admin'].includes(h))S.page=h;
+  render();
   try{
-    const r=await fetch(url,{mode:'cors',cache:'force-cache'});
-    if(!r.ok) return null;
-    const blob=await r.blob();
-    return new Promise(res=>{
-      const reader=new FileReader();
-      reader.onloadend=()=>res(reader.result);
-      reader.onerror=()=>res(null);
-      reader.readAsDataURL(blob);
-    });
-  }catch{return null;}
-}
-
-// Cache for base64 images
-const imgCache={};
-async function getImg(url){
-  if(!url) return null;
-  if(imgCache[url]) return imgCache[url];
-  const b64=await loadImageAsBase64(url);
-  if(b64) imgCache[url]=b64;
-  return b64;
-}
-
-// Load HTML img element with base64 fallback
-function setImgSrc(el,url,fallback=''){
-  if(!url){el.src=fallback;return;}
-  getImg(url).then(b64=>{el.src=b64||fallback;}).catch(()=>{el.src=fallback;});
-}
-
-// ===== NAVIGATION =====
-window.switchTab=(id,el)=>{
-  document.querySelectorAll('.container>div').forEach(d=>d.classList.add('hidden'));
-  document.getElementById(id).classList.remove('hidden');
-  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('active'));
-  el.classList.add('active');
-  if(id==='page-teams'){renderDrawSelection();renderRounds();}
-  if(id==='page-admin'){renderRecentRecords();renderPlayersList();renderBulkGrid();}
-};
-window.openModal=id=>document.getElementById(id).classList.add('active');
-window.closeModal=id=>document.getElementById(id).classList.remove('active');
-window.closeProfile=()=>{document.getElementById('profileModal').classList.remove('active');currentProfileName=null;};
-
-// ===== FILTER =====
-window.setFilter=(f,el)=>{
-  currentFilter=f;
-  document.querySelectorAll('.ftab').forEach(t=>t.classList.remove('active'));
-  el.classList.add('active');
-  renderLeaderboard();
-};
-
-function getFilteredStats(){
-  if(currentFilter==='all') return cachedStats;
-  const now=new Date();
-  let filtered={};
-  Object.keys(cachedHistory).forEach(date=>{
-    const d=new Date(date);
-    let ok=false;
-    if(currentFilter==='week'){const w=new Date(now);w.setDate(now.getDate()-7);ok=d>=w;}
-    else if(currentFilter==='month'){ok=d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();}
-    else if(currentFilter==='round'){const lr=cachedRounds.filter(r=>r.active).sort((a,b)=>new Date(b.startDate)-new Date(a.startDate))[0];if(lr)ok=date>=lr.startDate;else ok=true;}
-    if(ok){
-      cachedHistory[date].forEach(r=>{
-        if(!filtered[r.name])filtered[r.name]={name:r.name,win:0,loss:0,diff:0,total:0};
-        filtered[r.name].win+=r.win;filtered[r.name].loss+=r.loss;filtered[r.name].diff+=r.diff;filtered[r.name].total+=r.total;
-      });
-    }
-  });
-  return filtered;
-}
-
-// ===== RANK SYSTEM =====
-function getRank(diff,total){
-  if(total<5)return{label:'مبتدئ',cls:'rk-bronze',icon:'🥉'};
-  const w=total>0?diff/total:0;
-  if(w>20)return{label:'أسطوري',cls:'rk-legend',icon:'👑'};
-  if(w>12)return{label:'ماسي',cls:'rk-diamond',icon:'💎'};
-  if(w>6)return{label:'ذهبي',cls:'rk-gold',icon:'🌟'};
-  if(w>1)return{label:'فضي',cls:'rk-silver',icon:'⚡'};
-  return{label:'برونزي',cls:'rk-bronze',icon:'🥉'};
-}
-
-// ===== STREAK =====
-function calcStreak(name){
-  let arr=[];
-  Object.keys(cachedHistory).sort().forEach(d=>{cachedHistory[d].forEach(m=>{if(m.name===name)arr.push(m.diff);});});
-  if(!arr.length)return{count:0,type:null};
-  const last=arr[arr.length-1]>0?'win':'loss';
-  let c=0;
-  for(let i=arr.length-1;i>=0;i--){if((last==='win'&&arr[i]>0)||(last==='loss'&&arr[i]<=0))c++;else break;}
-  return{count:c,type:last};
-}
-
-// ===== SPARKLINE =====
-function sparkline(data){
-  if(data.length<2)return'';
-  const W=330,H=80,pad=8;
-  const mn=Math.min(...data),mx=Math.max(...data),range=mx-mn||1;
-  const xs=data.map((_,i)=>pad+(i/(data.length-1))*(W-pad*2));
-  const ys=data.map(v=>H-pad-((v-mn)/range)*(H-pad*2));
-  const pts=xs.map((x,i)=>`${x},${ys[i]}`).join(' ');
-  const fp=`${xs[0]},${H} `+pts+` ${xs[xs.length-1]},${H}`;
-  const col=data[data.length-1]>=data[0]?'#00d68f':'#ff4d6d';
-  return`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:80px;" xmlns="http://www.w3.org/2000/svg">
-    <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${col}" stop-opacity="0.3"/><stop offset="100%" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
-    <polygon points="${fp}" fill="url(#sg)"/>
-    <polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="${xs[xs.length-1]}" cy="${ys[ys.length-1]}" r="4" fill="${col}"/>
-  </svg>`;
-}
-
-// ===== ANNUAL HEATMAP =====
-function buildHeatmap(name){
-  const now=new Date();
-  const yearAgo=new Date(now);yearAgo.setFullYear(now.getFullYear()-1);
-
-  // Build day map
-  const dayMap={};
-  Object.keys(cachedHistory).forEach(date=>{
-    const d=new Date(date);
-    if(d>=yearAgo&&d<=now){
-      const rec=cachedHistory[date].find(m=>m.name===name);
-      if(rec)dayMap[date]=rec.diff;
-    }
-  });
-
-  // Build 52 weeks grid
-  const startDate=new Date(yearAgo);
-  startDate.setDate(startDate.getDate()-startDate.getDay()); // align to Sunday
-
-  const months=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-  let weeksHTML='',monthLabels='',lastMonth=-1;
-
-  for(let w=0;w<53;w++){
-    let weekHTML='';
-    let monthLabel='';
-    for(let d=0;d<7;d++){
-      const date=new Date(startDate);
-      date.setDate(startDate.getDate()+w*7+d);
-      if(date>now){weekHTML+=`<div class="hm-cell" style="opacity:0;"></div>`;continue;}
-      const key=date.toISOString().split('T')[0];
-      const val=dayMap[key];
-      let cls='hm-empty';
-      if(val!==undefined){
-        if(val>10)cls='hm-l4';
-        else if(val>5)cls='hm-l3';
-        else if(val>0)cls='hm-l2';
-        else if(val===0)cls='hm-l1';
-        else cls='hm-empty';
-      }
-      const m=date.getMonth();
-      if(d===0&&m!==lastMonth){monthLabel=months[m];lastMonth=m;}
-      weekHTML+=`<div class="hm-cell ${cls}" title="${key}: ${val!==undefined?val+' نقطة':'لم يلعب'}"></div>`;
-    }
-    monthLabels+=`<div style="width:14px;font-size:.5rem;color:var(--muted);overflow:hidden;white-space:nowrap;">${monthLabel}</div>`;
-    weeksHTML+=`<div class="hm-week">${weekHTML}</div>`;
+    if(S.mode==='live')await loadLive();else loadDemo();
+  }catch(err){
+    console.error(err);
+    S.error='تعذّر الاتصال بقاعدة البيانات ('+(err.code||err.message)+'). عدنا إلى الوضع التجريبي. تأكد من قواعد Firestore ثم جرّب الوضع المباشر من الإعدادات.';
+    unsubs.forEach(u=>{try{u()}catch{}});unsubs=[];
+    S.mode='demo';loadDemo();   // لجلسة واحدة فقط، لا نحفظ التحويل حتى لا يعلق الزائر في التجريبي
   }
-
-  return`<div class="heatmap-wrap">
-    <div class="heatmap-title">🗓️ التقويم السنوي — آخر 12 شهر</div>
-    <div class="hm-month-labels">${monthLabels}</div>
-    <div class="heatmap-grid">${weeksHTML}</div>
-    <div style="display:flex;align-items:center;gap:6px;margin-top:8px;">
-      <span style="font-size:.55rem;color:var(--muted);">أقل</span>
-      <div style="width:10px;height:10px;border-radius:2px;background:rgba(255,255,255,.05);"></div>
-      <div style="width:10px;height:10px;border-radius:2px;background:#1a4731;"></div>
-      <div style="width:10px;height:10px;border-radius:2px;background:#25a366;"></div>
-      <div style="width:10px;height:10px;border-radius:2px;background:#00d68f;"></div>
-      <span style="font-size:.55rem;color:var(--muted);">أكثر</span>
-    </div>
-  </div>`;
+  // تنظيف: أي اسم غير موجود في البيانات الحالية يُزال من المسودة والقرعة
+  const known=new Set(allNames());
+  S.draft.attendees=S.draft.attendees.filter(n=>known.has(n));
+  S.draft.matches=S.draft.matches.filter(m=>[...m.a,...m.b].every(n=>known.has(n)));
+  if(!Array.isArray(S.draw.teams)||!S.draw.teams.every(t=>t.every(n=>known.has(n))))S.draw.teams=[];
+  S.draw.busy=false;S.draw.pending=null;if(!S.draw.teams.length)S.draw.done={};saveDraft();saveDraw();
+  S.ready=true;render();
 }
-
-// ===== MONTHLY BAR CHART =====
-function buildMonthlyBars(name){
-  const months=['ي','ف','م','أ','م','ي','ي','أ','س','أ','ن','د'];
-  const now=new Date();
-  const data=Array(12).fill(0);
-  Object.keys(cachedHistory).forEach(date=>{
-    const d=new Date(date);
-    if(d.getFullYear()===now.getFullYear()){
-      const rec=cachedHistory[date].find(m=>m.name===name);
-      if(rec)data[d.getMonth()]+=rec.diff;
-    }
-  });
-
-  const maxAbs=Math.max(...data.map(Math.abs),1);
-  const bars=data.map((v,i)=>{
-    const h=Math.round((Math.abs(v)/maxAbs)*65)+4;
-    const cls=v>0?'bar-pos':v<0?'bar-neg':'bar-zero';
-    const col=v>0?'#00d68f':v<0?'#ff4d6d':'var(--muted)';
-    return`<div class="bar-col">
-      <div class="bar-val" style="color:${col};font-size:.48rem;">${v!==0?v:''}</div>
-      <div class="bar-body ${cls}" style="height:${h}px;"></div>
-      <div class="bar-lbl">${months[i]}</div>
-    </div>`;
-  }).join('');
-
-  return`<div class="bar-chart">
-    <div class="bar-chart-title">📊 الأداء الشهري لعام ${now.getFullYear()}</div>
-    <div class="bars">${bars}</div>
-  </div>`;
-}
-
-// ===== HEAD TO HEAD =====
-function buildH2H(n1,n2){
-  let matches=[];
-  Object.keys(cachedHistory).sort().reverse().forEach(date=>{
-    const r1=cachedHistory[date].find(m=>m.name===n1);
-    const r2=cachedHistory[date].find(m=>m.name===n2);
-    if(r1&&r2){
-      const winner=r1.diff>r2.diff?n1:r2.diff>r1.diff?n2:'تعادل';
-      matches.push({date,winner,d1:r1.diff,d2:r2.diff});
-    }
-  });
-  if(!matches.length)return`<div style="color:var(--muted);font-size:.75rem;text-align:center;padding:15px;">لا توجد مواجهات مسجلة بينهما</div>`;
-
-  const w1=matches.filter(m=>m.winner===n1).length;
-  const w2=matches.filter(m=>m.winner===n2).length;
-  const ties=matches.filter(m=>m.winner==='تعادل').length;
-
-  const rows=matches.slice(0,5).map(m=>`<div class="h2h-match">
-    <span class="${m.winner===n1?'h2h-winner':'h2h-loser'}">${n1}: ${m.d1}</span>
-    <span class="h2h-date">${m.date}</span>
-    <span class="${m.winner===n2?'h2h-winner':'h2h-loser'}">${n2}: ${m.d2}</span>
-  </div>`).join('');
-
-  return`<div class="h2h-wrap">
-    <div class="h2h-title">⚔️ السجل المباشر (${matches.length} مواجهة)</div>
-    <div style="display:flex;justify-content:space-around;margin-bottom:12px;">
-      <div style="text-align:center;"><div style="font-size:1.4rem;font-weight:900;color:var(--success);">${w1}</div><div style="font-size:.65rem;color:var(--muted);">${n1}</div></div>
-      <div style="text-align:center;"><div style="font-size:1.4rem;font-weight:900;color:var(--muted);">${ties}</div><div style="font-size:.65rem;color:var(--muted);">تعادل</div></div>
-      <div style="text-align:center;"><div style="font-size:1.4rem;font-weight:900;color:var(--success);">${w2}</div><div style="font-size:.65rem;color:var(--muted);">${n2}</div></div>
-    </div>
-    ${rows}
-  </div>`;
-}
-
-// ===== RANK CHANGE NOTIFICATION =====
-function checkRankChanges(){
-  const sorted=Object.values(cachedStats).sort((a,b)=>b.diff-a.diff);
-  const area=document.getElementById('rankNotifArea');
-  if(!area)return;
-  let notifs=[];
-  sorted.forEach((p,i)=>{
-    const prev=lastRankSnapshot[p.name];
-    if(prev!==undefined&&prev!==i){
-      const moved=prev-i;
-      if(moved>0)notifs.push({name:p.name,moved,dir:'up'});
-      else if(moved<0)notifs.push({name:p.name,moved:Math.abs(moved),dir:'down'});
-    }
-  });
-  // Save new snapshot
-  sorted.forEach((p,i)=>{lastRankSnapshot[p.name]=i;});
-  if(!notifs.length){area.innerHTML='';return;}
-  area.innerHTML=notifs.slice(0,2).map(n=>`
-    <div class="rank-notif ${n.dir==='down'?'down':''}">
-      <span style="font-size:1.4rem;">${n.dir==='up'?'📈':'📉'}</span>
-      <div>
-        <div style="font-size:.85rem;font-weight:900;color:${n.dir==='up'?'var(--success)':'var(--danger)'};">${n.name} ${n.dir==='up'?'تقدّم':'تراجع'} ${n.moved} مركز${n.moved>1?'اً':''}!</div>
-        <div style="font-size:.65rem;color:var(--muted);">تغيّر الترتيب منذ آخر تحديث</div>
-      </div>
-    </div>`).join('');
-  setTimeout(()=>{area.innerHTML='';},8000);
-}
-
-// ===== PROFILE =====
-window.showProfile=(name)=>{
-  const p=cachedStats[name];if(!p)return;
-  currentProfileName=name;
-  const wr=p.total>0?((p.win/p.total)*100).toFixed(1):0;
-  const pc=wr>50?'#00d68f':'#ff4d6d';
-  let hist=[];
-  Object.keys(cachedHistory).sort().forEach(d=>{cachedHistory[d].forEach(m=>{if(m.name===name)hist.push({...m,date:d});});});
-  let bestDay=null,bestDiff=-Infinity;
-  hist.forEach(m=>{if(m.diff>bestDiff){bestDiff=m.diff;bestDay=m.date;}});
-  const streak=calcStreak(name);
-  const rank=getRank(p.diff,p.total);
-  const formSum=hist.slice(-3).reduce((a,c)=>a+c.diff,0);
-  let cum=0,cumPts=[];hist.forEach(m=>{cum+=m.diff;cumPts.push(cum);});
-
-  const imgSrc=playersData[name]||AVATAR_PH;
-
-  document.getElementById('profileContent').innerHTML=`
-    <div>
-      <div class="phdr">
-        <div class="paf"><img id="profileAvatar" src="${imgSrc}" onerror="this.src='${AVATAR_PH}'"></div>
-        <h2 style="margin:0 0 5px;font-size:1.35rem;color:#fff;">${name}</h2>
-        <span class="rnk ${rank.cls}">${rank.icon} ${rank.label}</span>
-        ${streak.count>=2?`<div style="margin-top:10px;"><span class="sbg ${streak.type==='win'?'win':''}">${streak.type==='win'?'🔥':'💧'} ${streak.count} ${streak.type==='win'?'انتصارات':'خسارات'} متتالية</span></div>`:''}
-      </div>
-      <div class="sgp">
-        <div class="sb2"><span class="val">${p.diff}</span><span class="lbl">صافي النقاط</span></div>
-        <div class="sb2"><span class="val" style="color:${pc}">${wr}%</span><span class="lbl">نسبة الفوز</span></div>
-        <div class="sb2"><span class="val">${p.total}</span><span class="lbl">المباريات</span></div>
-      </div>
-      ${bestDay?`<div style="margin:0 16px 10px;background:rgba(124,92,252,.08);border:1px solid rgba(124,92,252,.2);border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:10px;">
-        <span style="font-size:1.2rem;">🌟</span>
-        <div><div style="font-size:.62rem;color:var(--muted);font-weight:700;">أفضل يوم</div>
-        <div style="font-size:.8rem;font-weight:900;color:#9b6ef3;">${bestDay} — +${bestDiff} نقطة</div></div>
-      </div>`:''}
-      ${cumPts.length>1?`<div style="padding:0 16px 6px;"><div style="font-size:.68rem;color:var(--muted);font-weight:700;margin-bottom:4px;">📈 تطور النقاط التراكمي</div>${sparkline(cumPts)}</div>`:''}
-      ${buildMonthlyBars(name)}
-      ${buildHeatmap(name)}
-      <div style="padding:0 16px 10px;">
-        <div class="pbw"><div class="pbl"><span>فوز</span><span>${p.win}</span></div><div class="pbbg"><div class="pbf" style="width:${p.total>0?(p.win/p.total*100):0}%;background:linear-gradient(90deg,#00b377,#00d68f);"></div></div></div>
-        <div class="pbw"><div class="pbl"><span>خسارة</span><span>${p.loss}</span></div><div class="pbbg"><div class="pbf" style="width:${p.total>0?(p.loss/p.total*100):0}%;background:linear-gradient(90deg,#cc1f3a,#ff4d6d);"></div></div></div>
-      </div>
-      <div class="pbb2"><span style="font-size:1.3rem;">🔮</span>
-        <div><div style="font-size:.62rem;font-weight:bold;color:#b45309;">توقعات النظام</div>
-        <div style="font-size:.82rem;font-weight:900;color:var(--gold);">${formSum>0?'متوقع فوزه 📈':'مخاطرة ⚠️'}</div></div>
-      </div>
-      <div style="padding:0 16px 18px;">
-        <div style="font-size:.68rem;color:var(--muted);margin-bottom:8px;font-weight:700;">آخر 7 مباريات:</div>
-        <div style="display:flex;gap:5px;">${hist.slice(-7).map(m=>`<div style="flex:1;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.68rem;background:${m.diff>0?'rgba(0,214,143,.15)':'rgba(255,77,109,.12)'};border:1px solid ${m.diff>0?'rgba(0,214,143,.3)':'rgba(255,77,109,.2)'};color:${m.diff>0?'#00d68f':'#ff4d6d'};">${m.diff>0?'W':'L'}</div>`).join('')||'<div style="color:var(--muted);font-size:.75rem;">لا توجد بيانات</div>'}</div>
-      </div>
-    </div>`;
-  document.getElementById('profileModal').classList.add('active');
-};
-
-// ===== EXPORT PLAYER CARD (Canvas-based, no CORS issues) =====
-window.exportPlayerCard=async()=>{
-  if(!currentProfileName)return;
-  const name=currentProfileName;
-  const p=cachedStats[name];if(!p)return;
-  const rank=getRank(p.diff,p.total);
-  const wr=p.total>0?((p.win/p.total)*100).toFixed(0):0;
-  const streak=calcStreak(name);
-
-  const W=600,H=360;
-  const canvas=document.getElementById('shareCanvas');
-  canvas.width=W;canvas.height=H;
-  const ctx=canvas.getContext('2d');
-
-  // Background gradient
-  const bg=ctx.createLinearGradient(0,0,W,H);
-  bg.addColorStop(0,'#0f1f4b');bg.addColorStop(1,'#1a3a8a');
-  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
-
-  // Decorative circle
-  ctx.beginPath();ctx.arc(W-60,60,120,0,Math.PI*2);
-  ctx.fillStyle='rgba(245,197,24,0.06)';ctx.fill();
-
-  // Gold line bottom
-  const gl=ctx.createLinearGradient(0,0,W,0);
-  gl.addColorStop(0,'rgba(245,197,24,0)');gl.addColorStop(.5,'rgba(245,197,24,.6)');gl.addColorStop(1,'rgba(245,197,24,0)');
-  ctx.fillStyle=gl;ctx.fillRect(0,H-3,W,3);
-
-  // League title
-  ctx.font='bold 16px Cairo,sans-serif';
-  ctx.fillStyle='rgba(245,197,24,.7)';
-  ctx.textAlign='right';ctx.fillText('🏆 دوري الدومنة الملكي',W-30,40);
-
-  // Player avatar
-  const avatarUrl=playersData[name];
-  const b64=avatarUrl?await getImg(avatarUrl):null;
-  const ax=70,ay=H/2,ar=60;
-  ctx.save();ctx.beginPath();ctx.arc(ax,ay,ar,0,Math.PI*2);ctx.clip();
-  if(b64){const img=new Image();img.src=b64;await new Promise(r=>{img.onload=r;img.onerror=r;});ctx.drawImage(img,ax-ar,ay-ar,ar*2,ar*2);}
-  else{ctx.fillStyle='rgba(255,255,255,.1)';ctx.fill();}
-  ctx.restore();
-  // Avatar ring
-  ctx.beginPath();ctx.arc(ax,ay,ar+4,0,Math.PI*2);
-  ctx.strokeStyle='rgba(245,197,24,.5)';ctx.lineWidth=3;ctx.stroke();
-
-  // Player name
-  ctx.textAlign='right';ctx.font='bold 32px Cairo,sans-serif';
-  ctx.fillStyle='#ffffff';ctx.fillText(name,W-30,H/2-30);
-
-  // Rank badge
-  ctx.font='bold 16px Cairo,sans-serif';
-  ctx.fillStyle='rgba(245,197,24,.9)';
-  ctx.fillText(`${rank.icon} ${rank.label}`,W-30,H/2+5);
-
-  // Streak
-  if(streak.count>=2){
-    ctx.font='bold 14px Cairo,sans-serif';
-    ctx.fillStyle=streak.type==='win'?'#00d68f':'#ff4d6d';
-    ctx.fillText(`${streak.type==='win'?'🔥':'💧'} ${streak.count} ${streak.type==='win'?'انتصارات متتالية':'خسارات متتالية'}`,W-30,H/2+30);
-  }
-
-  // Stats boxes
-  const stats=[{lbl:'صافي النقاط',val:p.diff},{lbl:'نسبة الفوز',val:wr+'%'},{lbl:'المباريات',val:p.total}];
-  stats.forEach((s,i)=>{
-    const bx=160+i*140,by=H-100,bw=130,bh=70;
-    ctx.fillStyle='rgba(255,255,255,.06)';
-    roundRect(ctx,bx,by,bw,bh,12);ctx.fill();
-    ctx.strokeStyle='rgba(255,255,255,.1)';ctx.lineWidth=1;
-    roundRect(ctx,bx,by,bw,bh,12);ctx.stroke();
-    ctx.textAlign='center';
-    ctx.font='bold 22px Cairo,sans-serif';
-    ctx.fillStyle='#f5c518';ctx.fillText(String(s.val),bx+bw/2,by+38);
-    ctx.font='11px Cairo,sans-serif';
-    ctx.fillStyle='rgba(255,255,255,.5)';ctx.fillText(s.lbl,bx+bw/2,by+58);
-  });
-
-  // Date
-  ctx.textAlign='left';ctx.font='12px Cairo,sans-serif';
-  ctx.fillStyle='rgba(255,255,255,.3)';
-  ctx.fillText(new Date().toLocaleDateString('ar-IQ'),20,H-15);
-
-  await shareCanvas(canvas,`بطاقة_${name}.png`,`بطاقة ${name} 🏆 — ${p.diff} نقطة`);
-};
-
-function roundRect(ctx,x,y,w,h,r){
-  ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);
-  ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
-  ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);
-  ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();
-}
-
-// ===== LEADERBOARD SHARE CARD =====
-window.shareLeaderboardCard=async()=>{ await buildAndShareLeaderboard(true); };
-window.downloadLeaderboardCard=async()=>{ await buildAndShareLeaderboard(false); };
-
-async function buildAndShareLeaderboard(doShare){
-  const sorted=Object.values(cachedStats).sort((a,b)=>b.diff-a.diff);
-  const rowH=60,padTop=140,W=600;
-  const H=padTop+sorted.length*rowH+50;
-  const canvas=document.getElementById('shareCanvas');
-  canvas.width=W;canvas.height=H;
-  const ctx=canvas.getContext('2d');
-
-  // Background
-  const bg=ctx.createLinearGradient(0,0,0,H);
-  bg.addColorStop(0,'#080e20');bg.addColorStop(1,'#0f1f4b');
-  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
-
-  // Header glow
-  const hg=ctx.createRadialGradient(W/2,0,0,W/2,0,250);
-  hg.addColorStop(0,'rgba(245,197,24,.15)');hg.addColorStop(1,'rgba(0,0,0,0)');
-  ctx.fillStyle=hg;ctx.fillRect(0,0,W,padTop);
-
-  // Trophy icon text
-  ctx.textAlign='center';
-  ctx.font='bold 36px Cairo,sans-serif';
-  ctx.fillStyle='#f5c518';ctx.fillText('🏆 دوري الدومنة الملكي',W/2,55);
-  ctx.font='16px Cairo,sans-serif';
-  ctx.fillStyle='rgba(255,255,255,.5)';
-  ctx.fillText('ترتيب المتصدرين • '+new Date().toLocaleDateString('ar-IQ'),W/2,85);
-
-  // Gold line
-  const gl=ctx.createLinearGradient(0,0,W,0);
-  gl.addColorStop(0,'transparent');gl.addColorStop(.5,'rgba(245,197,24,.5)');gl.addColorStop(1,'transparent');
-  ctx.fillStyle=gl;ctx.fillRect(0,105,W,1);
-
-  // Pre-fetch all avatars in parallel (was sequential awaits inside the loop)
-  await Promise.all(sorted.map(p=>getImg(playersData[p.name])));
-
-  // Rows
-  const medals=['🥇','🥈','🥉'];
-  for(let i=0;i<sorted.length;i++){
-    const p=sorted[i];
-    const y=padTop+i*rowH;
-
-    // Row bg
-    if(i===0){ctx.fillStyle='rgba(245,197,24,.08)';roundRect(ctx,16,y+4,W-32,rowH-8,14);ctx.fill();}
-    else if(i%2===0){ctx.fillStyle='rgba(255,255,255,.02)';roundRect(ctx,16,y+4,W-32,rowH-8,14);ctx.fill();}
-
-    // Avatar
-    const av=playersData[p.name];
-    const b64=av?await getImg(av):null;
-    const cx=50,cy=y+rowH/2,cr=22;
-    ctx.save();ctx.beginPath();ctx.arc(cx,cy,cr,0,Math.PI*2);ctx.clip();
-    if(b64){const img=new Image();img.src=b64;await new Promise(r=>{img.onload=r;img.onerror=r;});ctx.drawImage(img,cx-cr,cy-cr,cr*2,cr*2);}
-    else{ctx.fillStyle='rgba(255,255,255,.1)';ctx.fill();}
-    ctx.restore();
-
-    // Medal/rank
-    ctx.textAlign='center';
-    ctx.font='bold 20px Cairo,sans-serif';
-    ctx.fillStyle=i<3?'#f5c518':'rgba(255,255,255,.4)';
-    ctx.fillText(i<3?medals[i]:String(i+1),W-30,y+rowH/2+7);
-
-    // Name
-    ctx.textAlign='right';ctx.font='bold 18px Cairo,sans-serif';
-    ctx.fillStyle='#e8edf8';ctx.fillText(p.name,W-55,y+rowH/2-5);
-
-    // Win rate
-    const wr=p.total>0?((p.win/p.total)*100).toFixed(0)+'%':'0%';
-    ctx.font='12px Cairo,sans-serif';ctx.fillStyle='rgba(255,255,255,.4)';
-    ctx.fillText(wr+' فوز',W-55,y+rowH/2+14);
-
-    // Score
-    ctx.textAlign='left';ctx.font='bold 22px Cairo,sans-serif';
-    ctx.fillStyle='#f5c518';ctx.fillText(String(p.diff),85,y+rowH/2+8);
-
-    // Divider
-    if(i<sorted.length-1){ctx.fillStyle='rgba(255,255,255,.04)';ctx.fillRect(20,y+rowH-1,W-40,1);}
-  }
-
-  // Footer
-  ctx.textAlign='center';ctx.font='13px Cairo,sans-serif';
-  ctx.fillStyle='rgba(245,197,24,.4)';
-  ctx.fillText('دوري الدومنة الملكي ⚡',W/2,H-20);
-
-  await shareCanvas(canvas,'ترتيب_الدوري.png','ترتيب دوري الدومنة الملكي 🏆',doShare);
-}
-
-async function shareCanvas(canvas,filename,text,doShare=true){
-  canvas.toBlob(async(blob)=>{
-    if(doShare){
-      const file=new File([blob],filename,{type:'image/png'});
-      if(navigator.share&&navigator.canShare({files:[file]})){
-        try{await navigator.share({files:[file],title:'دوري الدومنة الملكي 🏆',text});}
-        catch{downloadBlob(blob,filename);}
-      } else {
-        downloadBlob(blob,filename);
-        setTimeout(()=>{window.open(`https://wa.me/?text=${encodeURIComponent(text)}`,'_blank');},500);
-      }
-    } else {
-      downloadBlob(blob,filename);
-    }
-  },'image/png');
-}
-
-function downloadBlob(blob,filename){
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');a.href=url;a.download=filename;a.click();
-  URL.revokeObjectURL(url);
-}
-
-// ===== TV =====
-window.openTv=()=>{
-  const sorted=Object.values(cachedStats).sort((a,b)=>b.diff-a.diff);
-  const medals=['🥇','🥈','🥉'];
-  document.getElementById('tvContent').innerHTML=sorted.map((p,i)=>{
-    const s=calcStreak(p.name);
-    return`<div class="tvr">
-      <div class="tvrank">${medals[i]||i+1}</div>
-      <img class="tvimg" src="${playersData[p.name]||AVATAR_PH}" onerror="this.src='${AVATAR_PH}'">
-      <div class="tvname">${p.name} ${s.count>=2?(s.type==='win'?'🔥':'💧')+s.count:''}</div>
-      <div class="tvsc">${p.diff}</div>
-    </div>`;
-  }).join('');
-  document.getElementById('tv').classList.add('show');
-};
-window.closeTv=()=>document.getElementById('tv').classList.remove('show');
-
-// ===== CONFETTI =====
-function confetti(name){
-  const msgs=[`${name} 🔥 واحد شطور!`,`${name} ما شاء الله عليه!`,`${name} يفوز بلا نت!`,`${name} جان الفوز 💪`,`${name} هاي هي يابه!`];
-  const colors=['#f5c518','#00d68f','#7c5cfc','#ff4d6d','#3b82f6','#f97316'];
-  const t=document.createElement('div');
-  t.style.cssText=`position:fixed;top:80px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#0f1f4b,#1a3a8a);border:1px solid rgba(245,197,24,.4);color:#f5c518;padding:14px 28px;border-radius:25px;font-weight:900;font-size:1rem;z-index:9999;text-align:center;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.5);font-family:Cairo,sans-serif;`;
-  t.textContent=msgs[Math.floor(Math.random()*msgs.length)];
-  document.body.appendChild(t);setTimeout(()=>t.remove(),3500);
-  for(let i=0;i<70;i++){
-    const pc=document.createElement('div');pc.className='cpx';
-    pc.style.left=Math.random()*100+'vw';pc.style.background=colors[Math.floor(Math.random()*colors.length)];
-    pc.style.width=(Math.random()*8+5)+'px';pc.style.height=(Math.random()*8+5)+'px';
-    pc.style.animationDuration=(Math.random()*2+1.5)+'s';pc.style.animationDelay=(Math.random()*.8)+'s';
-    document.body.appendChild(pc);setTimeout(()=>pc.remove(),4500);
-  }
-}
-
-// ===== AI REPORT =====
-window.runAIReport=async()=>{
-  const c=document.getElementById('aiReportContainer');
-  c.innerHTML=`<div style="text-align:center;padding:20px;color:var(--muted);font-size:.85rem;">⏳ جاري التحليل...</div>`;
-  const ps=Object.values(cachedStats).sort((a,b)=>b.diff-a.diff);
-  if(!ps.length){c.innerHTML='';return;}
-  const top=ps[0],worst=ps[ps.length-1];
-  const ts=calcStreak(top.name),ws=calcStreak(worst.name);
-  const tw=top.total>0?((top.win/top.total)*100).toFixed(0):0;
-  // Most improved this month
-  const now=new Date();
-  const monthStats={};
-  Object.keys(cachedHistory).forEach(date=>{
-    const d=new Date(date);
-    if(d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear()){
-      cachedHistory[date].forEach(r=>{
-        if(!monthStats[r.name])monthStats[r.name]=0;
-        monthStats[r.name]+=r.diff;
-      });
-    }
-  });
-  const monthSorted=Object.entries(monthStats).sort((a,b)=>b[1]-a[1]);
-  const monthTop=monthSorted[0];
-
-  const rpt=`📊 تقرير دوري الدومنة الملكي — ${now.toLocaleDateString('ar-IQ')}
-
-🏆 المتصدر: ${top.name} بـ ${top.diff} نقطة تراكمية ونسبة فوز ${tw}%${ts.count>=2&&ts.type==='win'?`\n🔥 سلسلة انتصارات: ${ts.count} مباريات متتالية!`:''}
-
-${monthTop?`📅 نجم هذا الشهر: ${monthTop[0]} بـ ${monthTop[1]} نقطة في ${now.toLocaleString('ar-IQ',{month:'long'})} فقط`:''}
-
-📈 المنافس الأقرب: ${ps[1]?.name||'—'} يطارد المتصدر بفارق ${top.diff-(ps[1]?.diff||0)} نقطة فقط
-
-⚠️ يحتاج للانتباه: ${worst.name}${ws.count>=2&&ws.type==='loss'?` — خسر ${ws.count} مباريات متتالية، يحتاج لتغيير الأسلوب`:''}
-
-💡 توقعات المباراة القادمة:
-• ${top.name} — مستوى عالٍ، يُرجَّح استمراره
-• ${ps[1]?.name||'—'} — منافس خطير، ستكون المباراة حاسمة
-• ${worst.name} — محطة صعبة، الضغط النفسي عامل مهم
-
-🎯 نصيحة الأسبوع: اللاعب الذي يسيطر على النقاط الأولى يكسب 70% من المباريات.`;
-
-  c.innerHTML=`<div class="ai-box"><p style="white-space:pre-line;">${rpt}</p></div>`;
-};
-
-// ===== FIREBASE =====
-let playersLoaded=false;
-onSnapshot(collection(db,'players'),(snap)=>{
-  const pSel=document.getElementById('playerSelect');
-  const c1=document.getElementById('comp1'),c2=document.getElementById('comp2');
-  pSel.innerHTML='';c1.innerHTML='';c2.innerHTML='';
-  playersData={};playersDoc={};
-  snap.forEach(d=>{
-    const p=d.data();playersData[p.name]=p.imageUrl||'';playersDoc[p.name]=d.id;
-    const opt=`<option value="${p.name}">${p.name}</option>`;
-    pSel.innerHTML+=opt;c1.innerHTML+=opt;c2.innerHTML+=opt;
-  });
-  renderPlayersList();renderBulkGrid();
-  if(!playersLoaded){playersLoaded=true;fetchRecords();}
-});
-
-onSnapshot(collection(db,'rounds'),(snap)=>{
-  cachedRounds=snap.docs.map(d=>({id:d.id,...d.data()}));
-  renderRounds();
-});
-
-function fetchRecords(){
-  onSnapshot(query(collection(db,'game_records'),orderBy('date','desc')),(snap)=>{
-    let stats={},history={},records=[];
-    snap.forEach(d=>{
-      const r=d.data(),rid=d.id;
-      if(!stats[r.name])stats[r.name]={name:r.name,win:0,loss:0,diff:0,total:0};
-      stats[r.name].win+=r.win;stats[r.name].loss+=r.loss;stats[r.name].diff+=r.diff;stats[r.name].total+=r.total;
-      if(!history[r.date])history[r.date]=[];history[r.date].push(r);
-      if(records.length<15)records.push({...r,id:rid});
-    });
-    cachedStats=stats;cachedHistory=history;allRecords=records;
-    renderAll();
-    checkRankChanges();
-  });
-}
-
-function renderAll(){
-  renderLeaderboard();renderHonorBadges();renderArchive();
-  updateQuickStats();renderRecentRecords();
-}
-
-// ===== QUICK STATS =====
-function updateQuickStats(){
-  const ps=Object.values(cachedStats);
-  const tg=ps.reduce((s,p)=>s+p.total,0);
-  const top=[...ps].sort((a,b)=>b.diff-a.diff)[0];
-  document.getElementById('qs-players').textContent=Object.keys(playersData).length;
-  document.getElementById('qs-games').textContent=tg;
-  document.getElementById('qs-hot').textContent=top?top.name.split(' ')[0]:'-';
-  document.getElementById('totalPlayers').textContent=ps.length+' لاعب';
-}
-
-// ===== LEADERBOARD =====
-function renderLeaderboard(){
-  const fs=getFilteredStats();
-  const sorted=Object.values(fs).sort((a,b)=>b.diff-a.diff);
-  const pod=document.getElementById('podiumUI'),lst=document.getElementById('leaderboardList');
-  pod.innerHTML='';lst.innerHTML='';
-
-  if(sorted.length>=3){
-    const ord=[sorted[1],sorted[0],sorted[2]];
-    const cls=['pb2','pb1','pb3'],rings=['pr2','pr1','pr3'],glows=['gs','gg','gb'],nums=['2','1','3'];
-    ord.forEach((p,i)=>{
-      pod.innerHTML+=`<div class="podp" onclick="showProfile('${p.name}')">
-        ${i===1?'<div class="pcrown">👑</div>':'<div style="height:30px;"></div>'}
-        <div class="pavw"><div class="pglow ${glows[i]}"></div>
-        <img src="${playersData[p.name]||AVATAR_PH}" class="pav ${rings[i]}" onerror="this.src='${AVATAR_PH}'"></div>
-        <div class="pbase ${cls[i]}">
-          <div class="pscore">${p.diff}</div><div class="pname">${p.name}</div><div class="pnum">${nums[i]}</div>
-        </div></div>`;
-    });
-  }
-
-  sorted.forEach((p,idx)=>{
-    const wr=p.total>0?((p.win/p.total)*100).toFixed(0):0;
-    const streak=calcStreak(p.name);
-    const rank=getRank(p.diff,p.total);
-    let rbc='rbo',rl=idx+1;
-    if(idx===0){rbc='rb1';rl='🥇';}else if(idx===1){rbc='rb2';rl='🥈';}else if(idx===2){rbc='rb3';rl='🥉';}
-    const rc=idx===0?'r1':idx===1?'r2':idx===2?'r3':'';
-    const sH=streak.count>=2?`<span class="sbg ${streak.type==='win'?'win':''}">${streak.type==='win'?'🔥':'💧'} ${streak.count}</span>`:'';
-    lst.innerHTML+=`<div class="lrow ${rc}" onclick="showProfile('${p.name}')">
-      <div class="lrb ${rbc}">${rl}</div>
-      <img src="${playersData[p.name]||AVATAR_PH}" class="limg" onerror="this.src='${AVATAR_PH}'">
-      <div class="linf">
-        <div class="lname">${p.name}</div>
-        <div class="lsub">${p.total} مباراة ${sH} <span class="rnk ${rank.cls}" style="font-size:.52rem;padding:1px 6px;">${rank.icon}</span></div>
-      </div>
-      <div class="lsw"><div class="lsc">${p.diff}</div><div class="lwr">${wr}% فوز</div></div>
-    </div>`;
-  });
-}
-
-// ===== ARCHIVE =====
-window.renderArchive=function(){
-  const c=document.getElementById('archiveList');if(!c)return;
-  c.innerHTML='';
-  const dates=Object.keys(cachedHistory).sort().reverse();
-  if(!dates.length){c.innerHTML=`<div style="text-align:center;color:var(--muted);font-size:.8rem;padding:20px;">لا توجد مواجهات بعد</div>`;return;}
-  dates.forEach(date=>{
-    let h=`<div class="adw"><span class="adb">📅 ${date}</span>`;
-    cachedHistory[date].forEach(m=>{
-      const iw=m.diff>0;
-      h+=`<div class="mc" onclick="showProfile('${m.name}')">
-        <div class="mpi"><img src="${playersData[m.name]||AVATAR_PH}" style="width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.08);" onerror="this.src='${AVATAR_PH}'">
-        <div><div style="font-size:.82rem;font-weight:bold;color:var(--text);">${m.name}</div>
-        <div style="font-size:.58rem;color:var(--muted);">اضغط للتحليل</div></div></div>
-        <div class="mst ${iw?'sw':'sl'}">${iw?'▲':'▼'} ${m.win} - ${m.loss}</div>
-      </div>`;
-    });
-    h+='</div>';c.innerHTML+=h;
-  });
-};
-
-// ===== HONOR BADGES =====
-function renderHonorBadges(){
-  const ps=Object.values(cachedStats);if(!ps.length)return;
-  const badges=[
-    {t:'واحد عراق',d:'الأعلى نقاطاً',i:'👑',p:[...ps].sort((a,b)=>b.diff-a.diff)[0]},
-    {t:'ميحب يخسر',d:'الأقل خسارة',i:'🛡️',p:[...ps].sort((a,b)=>a.loss-b.loss)[0]},
-    {t:'هواي يفوز',d:'الأكثر فوزاً',i:'⚽',p:[...ps].sort((a,b)=>b.win-a.win)[0]},
-    {t:'مطي العراق',d:'أكثر من خسر',i:'🧱',p:[...ps].sort((a,b)=>b.loss-a.loss)[0]},
-    {t:'هواي يلعب',d:'الأكثر مباريات',i:'🏃',p:[...ps].sort((a,b)=>b.total-a.total)[0]},
-    {t:'كرخ ورصافة',d:'أفضل نسبة فوز',i:'🎯',p:[...ps].filter(p=>p.total>0).sort((a,b)=>(b.win/b.total)-(a.win/a.total))[0]}
-  ];
-  let h='<div class="hg">';
-  badges.forEach(b=>{
-    if(!b.p)return;
-    h+=`<div class="hcv" onclick="showProfile('${b.p.name}')">
-      <div class="bic">${b.i}</div><span class="hti">${b.t}</span><span class="hde">${b.d}</span>
-      <div style="margin-top:10px;border-top:1px solid rgba(255,255,255,.06);padding-top:8px;">
-        <img src="${playersData[b.p.name]||AVATAR_PH}" class="hpi" onerror="this.src='${AVATAR_PH}'">
-        <div style="font-size:.68rem;font-weight:bold;margin-top:4px;color:var(--text);">${b.p.name}</div>
-      </div></div>`;
-  });
-  document.getElementById('badgesContainer').innerHTML=h+'</div>';
-}
-
-// ===== COMPARE + HEAD TO HEAD =====
-window.runComparison=()=>{
-  const n1=document.getElementById('comp1').value,n2=document.getElementById('comp2').value;
-  if(n1===n2)return showToast('اختر لاعبين مختلفين');
-  const p1=cachedStats[n1]||{diff:0,win:0,loss:0,total:0};
-  const p2=cachedStats[n2]||{diff:0,win:0,loss:0,total:0};
-  const res=document.getElementById('compResult');
-  const B=(v1,v2)=>v1>v2?'#00d68f':v1<v2?'#ff4d6d':'var(--muted)';
-  const r1=p1.total>0?p1.win/p1.total:0,r2=p2.total>0?p2.win/p2.total:0;
-  const row=(l,v1,v2,c1,c2)=>`<div style="display:flex;justify-content:space-between;padding:12px 16px;background:rgba(255,255,255,.02);border-bottom:1px solid var(--cbr);">
-    <div style="width:30%;text-align:center;font-weight:900;color:${c1};">${v1}</div>
-    <div style="width:40%;text-align:center;font-size:.7rem;color:var(--muted);font-weight:700;">${l}</div>
-    <div style="width:30%;text-align:center;font-weight:900;color:${c2};">${v2}</div>
-  </div>`;
-  res.innerHTML=`
-    <div class="cvh" style="margin-top:15px;">
-      <div class="cp"><img src="${playersData[n1]||AVATAR_PH}" onerror="this.src='${AVATAR_PH}'"><br><b style="font-size:.8rem;color:var(--text);">${n1}</b></div>
-      <div class="cvc">VS</div>
-      <div class="cp"><img src="${playersData[n2]||AVATAR_PH}" onerror="this.src='${AVATAR_PH}'"><br><b style="font-size:.8rem;color:var(--text);">${n2}</b></div>
-    </div>
-    <div style="margin-top:12px;border:1px solid var(--cbr);border-radius:18px;overflow:hidden;">
-      ${row('صافي النقاط',p1.diff,p2.diff,B(p1.diff,p2.diff),B(p2.diff,p1.diff))}
-      ${row('نسبة الفوز',(r1*100).toFixed(0)+'%',(r2*100).toFixed(0)+'%',B(r1,r2),B(r2,r1))}
-      ${row('إجمالي اللعب',p1.total,p2.total,B(p1.total,p2.total),B(p2.total,p1.total))}
-    </div>
-    ${buildH2H(n1,n2)}`;
-};
-
-// ===== DRAW =====
-function renderDrawSelection(){
-  const ui=document.getElementById('drawSelectUI');ui.innerHTML='';
-  Object.keys(playersData).sort().forEach(n=>{
-    const a=selectedForDraw.includes(n);
-    ui.innerHTML+=`<div class="di ${a?'sel':''}" onclick="toggleDraw('${n}')">${n}</div>`;
-  });
-}
-window.toggleDraw=(n)=>{const i=selectedForDraw.indexOf(n);if(i>-1)selectedForDraw.splice(i,1);else selectedForDraw.push(n);renderDrawSelection();};
-function pk(p1,p2){return[p1,p2].sort().join('-');}
-
-// ===== SOUND ENGINE (procedural, no external files) =====
-let dtAudioCtx=null, dtSoundOn=true;
-function dtAc(){ if(!dtAudioCtx){ try{ dtAudioCtx=new (window.AudioContext||window.webkitAudioContext)(); }catch{return null;} } if(dtAudioCtx.state==='suspended')dtAudioCtx.resume(); return dtAudioCtx; }
-window.toggleDtSound=()=>{ dtSoundOn=!dtSoundOn; document.getElementById('dtSoundBtn').textContent=dtSoundOn?'🔊':'🔇'; };
-function tone(freq,dur,type='sine',gainV=.18,delay=0,slideTo=null){
-  if(!dtSoundOn)return; const ac=dtAc(); if(!ac)return;
-  const t0=ac.currentTime+delay;
-  const osc=ac.createOscillator(), g=ac.createGain();
-  osc.type=type; osc.frequency.setValueAtTime(freq,t0);
-  if(slideTo)osc.frequency.exponentialRampToValueAtTime(slideTo,t0+dur);
-  g.gain.setValueAtTime(0,t0); g.gain.linearRampToValueAtTime(gainV,t0+.015);
-  g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
-  osc.connect(g); g.connect(ac.destination);
-  osc.start(t0); osc.stop(t0+dur+.02);
-}
-function noiseBurst(dur,gainV=.14,delay=0,hp=800){
-  if(!dtSoundOn)return; const ac=dtAc(); if(!ac)return;
-  const t0=ac.currentTime+delay;
-  const bufSize=ac.sampleRate*dur, buf=ac.createBuffer(1,bufSize,ac.sampleRate), data=buf.getChannelData(0);
-  for(let i=0;i<bufSize;i++)data[i]=(Math.random()*2-1)*(1-i/bufSize);
-  const src=ac.createBufferSource(); src.buffer=buf;
-  const filt=ac.createBiquadFilter(); filt.type='highpass'; filt.frequency.value=hp;
-  const g=ac.createGain(); g.gain.setValueAtTime(gainV,t0); g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
-  src.connect(filt); filt.connect(g); g.connect(ac.destination);
-  src.start(t0);
-}
-function playTick(delay=0){ tone(520,.06,'square',.12,delay); }
-function playDrumroll(startDelay,count,totalDur){ // rapid clicks accelerating
-  for(let i=0;i<count;i++){ const p=i/count; const d=startDelay+totalDur*(1-Math.pow(1-p,1.6)); tone(180+Math.random()*40,.045,'square',.09,d); }
-}
-function playRiser(delay,dur){ tone(160,dur,'sawtooth',.1,delay,900); }
-function playCardFlip(delay=0){ noiseBurst(.14,.1,delay,1200); tone(700,.08,'triangle',.1,delay+.02); }
-function playDing(delay=0){ tone(880,.35,'sine',.16,delay); tone(1320,.4,'sine',.1,delay+.04); }
-function playWhoosh(delay=0){ noiseBurst(.3,.09,delay,300); }
-function playCheer(delay=0){ noiseBurst(.9,.13,delay,600); tone(660,.5,'triangle',.08,delay+.05); tone(880,.5,'triangle',.07,delay+.12); }
-
-// ===== FAIRNESS-AWARE OPTIMAL MATCHING ALGORITHM =====
-// Blends: (1) recency-weighted repeat avoidance  (2) "smart mix" fairness between
-// top/bottom-ranked players (targets a moderate skill gap — not a repetitive same-tier
-// pairing, not an extreme top-vs-bottom blowout)  (3) fair bye rotation.
-async function fetchDrawHistory(){
-  const pastSnap = await getDocs(collection(db, 'past_matchups'));
-  const lastMeetMap = {}, byeLastMap = {};
-  pastSnap.docs.forEach(d => {
-    const data = d.data();
-    const ts = data.timestamp ? (data.timestamp.toDate ? data.timestamp.toDate() : new Date(data.timestamp)) : null;
-    if (!ts) return;
-    if (data.pair && data.pair.endsWith('::BYE')) {
-      const name = data.pair.replace('::BYE','');
-      if (!byeLastMap[name] || ts > byeLastMap[name]) byeLastMap[name] = ts;
-    } else if (data.pair) {
-      if (!lastMeetMap[data.pair] || ts > lastMeetMap[data.pair]) lastMeetMap[data.pair] = ts;
-    }
-  });
-  return { lastMeetMap, byeLastMap };
-}
-
-function daysBetween(a,b){ return Math.max(0,(a-b)/86400000); }
-
-function buildDrawModel(names, lastMeetMap, byeLastMap){
-  const now = new Date();
-  // Rank players by current diff (best -> worst), normalized 0..1
-  const ranked = [...names].sort((a,b)=>(cachedStats[b]?.diff||0)-(cachedStats[a]?.diff||0));
-  const normRank = {};
-  ranked.forEach((n,i)=>{ normRank[n] = ranked.length>1 ? i/(ranked.length-1) : 0; });
-
-  function pairCost(p1,p2){
-    const key = pk(p1,p2);
-    let repeatCost = 0;
-    if (lastMeetMap[key]) {
-      const days = daysBetween(now, lastMeetMap[key]);
-      repeatCost = 40 * Math.exp(-days/21); // heavy penalty for very recent rematches, fades over ~3 weeks
-    }
-    const gap = Math.abs(normRank[p1]-normRank[p2]); // 0=same tier, 1=opposite ends
-    const fairCost = 6 * Math.pow(gap - 0.5, 2); // sweet spot: a moderate mix of close & opposite skill
-    return repeatCost + fairCost;
-  }
-  function byeCost(p){
-    if (!byeLastMap[p]) return 0; // never sat out -> free to pick first
-    const days = daysBetween(now, byeLastMap[p]);
-    return 25 * Math.exp(-days/21); // discourage giving the same person back-to-back byes
-  }
-  return { pairCost, byeCost };
-}
-
-// Exact minimum-cost perfect matching via bitmask DP (n<=20 practical for a league draw).
-// Falls back to randomized local-search for larger groups.
-function solveOptimalMatching(names, pairCost){
-  const n = names.length;
-  const FULL = (1<<n)-1;
-  if (n <= 20) {
-    const dp = new Array(1<<n).fill(Infinity);
-    const choice = new Array(1<<n).fill(-1);
-    dp[0] = 0;
-    for (let mask=0; mask<=FULL; mask++){
-      if (dp[mask]===Infinity) continue;
-      // find first unset bit
-      let i=-1;
-      for (let b=0;b<n;b++){ if(!(mask&(1<<b))){ i=b; break; } }
-      if (i===-1) continue;
-      for (let j=i+1;j<n;j++){
-        if (mask&(1<<j)) continue;
-        const cost = pairCost(names[i],names[j]);
-        const nm = mask|(1<<i)|(1<<j);
-        if (dp[mask]+cost < dp[nm]){ dp[nm]=dp[mask]+cost; choice[nm]=(i<<8)|j|(mask<<16); }
-      }
-    }
-    // reconstruct from FULL (even n) using stored choices
-    const pairs=[]; let mask=FULL;
-    while(mask>0){
-      const c=choice[mask]; if(c===-1)break;
-      const i=(c>>8)&0xff, j=c&0xff;
-      pairs.push([names[i],names[j]]);
-      mask = mask & ~((1<<i)|(1<<j));
-    }
-    return pairs;
-  }
-  // Fallback: greedy + randomized local swaps (large groups)
-  let best=null, bestCost=Infinity;
-  for (let a=0;a<800;a++){
-    const sh=[...names].sort(()=>Math.random()-.5);
-    let pairs=[],c=0;
-    for(let i=0;i<sh.length;i+=2){ pairs.push([sh[i],sh[i+1]]); c+=pairCost(sh[i],sh[i+1]); }
-    if(c<bestCost){bestCost=c;best=pairs;}
-  }
-  return best;
-}
-
-window.runSmartDraw = async () => {
-  if (selectedForDraw.length < 2) return showToast('اختر لاعبين على الأقل!');
-  const btn = document.getElementById('drawBtn'); btn.innerText = 'جاري التحليل...'; btn.disabled = true;
-
-  const { lastMeetMap, byeLastMap } = await fetchDrawHistory();
-  let players = [...selectedForDraw];
-  let byePlayer = null;
-
-  if (players.length % 2 === 1) {
-    // pick the fairest player to sit out: whoever has gone longest without a bye
-    const { byeCost } = buildDrawModel(players, lastMeetMap, byeLastMap);
-    byePlayer = players.reduce((worst,p)=> byeCost(p) <= byeCost(worst) ? p : worst, players[0]);
-    players = players.filter(p=>p!==byePlayer);
-  }
-
-  const { pairCost } = buildDrawModel(players, lastMeetMap, byeLastMap);
-  const pairs = solveOptimalMatching(players, pairCost);
-  if (byePlayer) pairs.push([byePlayer, null]);
-
-  currentDrawResult = pairs;
-  window.__dtLastMeetMap = lastMeetMap;
-
-  btn.innerText = 'بدء سحب الفرق 🔥'; btn.disabled = false;
-  openDrawTheater(pairs, lastMeetMap);
-};
-
-// ===== DRAW THEATER (dramatic flip-card reveal) =====
-let dtIndex = 0, dtPairs = [], dtAutoTimer = null;
-
-function openDrawTheater(pairs, lastMeetMap){
-  dtPairs = pairs; dtIndex = 0;
-  document.getElementById('dtSub').textContent = 'يتم خلط الأوراق...';
-  document.getElementById('dtProgress').innerHTML = pairs.map((_,i)=>`<div class="dt-dot" id="dtDot${i}"></div>`).join('');
-  document.getElementById('drawTheater').classList.add('show');
-
-  const stage = document.getElementById('dtStage');
-  const shuffleNames = selectedForDraw.length ? selectedForDraw : pairs.flat().filter(Boolean);
-  stage.innerHTML = `<div class="dt-shuffle">${shuffleNames.map(n=>`<div class="dt-chip"><img src="${playersData[n]||AVATAR_PH}" onerror="this.src='${AVATAR_PH}'"></div>`).join('')}</div>
-    <div class="dt-shuffle-lbl">🎲 جاري السحب بعدالة ذكية...</div>`;
-
-  playDrumroll(0, 26, 1.5);
-  playRiser(0, 1.6);
-  setTimeout(()=>{ playWhoosh(0); revealNextPair(); }, 1700);
-}
-window.closeDrawTheater = ()=>{ clearTimeout(dtAutoTimer); document.getElementById('drawTheater').classList.remove('show'); };
-
-function revealNextPair(){
-  if (dtIndex >= dtPairs.length) { showDtSummary(); return; }
-  const [p1,p2] = dtPairs[dtIndex];
-  const isBye = !p2;
-  document.getElementById('dtSub').textContent = `المواجهة ${dtIndex+1} من ${dtPairs.length}`;
-  const stage = document.getElementById('dtStage');
-  const key = p2 ? pk(p1,p2) : null;
-  const lastDate = key && (window.__dtLastMeetMap||{})[key];
-  const meetTxt = isBye ? '☕ راحة هذه الجولة'
-    : (lastDate ? `🕓 آخر لقاء: ${lastDate.toLocaleDateString('ar-IQ',{year:'numeric',month:'short',day:'numeric'})}` : '🆕 لم يلتقيا من قبل');
-
-  stage.innerHTML = `
-    <div class="dt-matchno">المواجهة ${dtIndex+1}</div>
-    <div class="dt-arena ${isBye?'dt-bye':''}" id="dtArena">
-      <div class="dt-card" id="dtCard1">
-        <div class="dt-card-inner">
-          <div class="dt-face dt-back"><div class="dt-back-mark">🂠</div></div>
-          <div class="dt-face dt-front">
-            <img src="${playersData[p1]||AVATAR_PH}" onerror="this.src='${AVATAR_PH}'">
-            <div class="dtn">${p1}</div>
-            <div class="dtr">${getRank(cachedStats[p1]?.diff||0,cachedStats[p1]?.total||0).icon} ${getRank(cachedStats[p1]?.diff||0,cachedStats[p1]?.total||0).label}</div>
-          </div>
-        </div>
-      </div>
-      <div class="dt-vs">${isBye?'☕':'VS'}</div>
-      <div class="dt-card" id="dtCard2">
-        <div class="dt-card-inner">
-          <div class="dt-face dt-back"><div class="dt-back-mark">🂠</div></div>
-          <div class="dt-face dt-front">
-            ${isBye
-              ? `<div style="font-size:2rem;">☕</div><div class="dtn">راحة</div>`
-              : `<img src="${playersData[p2]||AVATAR_PH}" onerror="this.src='${AVATAR_PH}'"><div class="dtn">${p2}</div><div class="dtr">${getRank(cachedStats[p2]?.diff||0,cachedStats[p2]?.total||0).icon} ${getRank(cachedStats[p2]?.diff||0,cachedStats[p2]?.total||0).label}</div>`
-            }
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="dt-meet" id="dtMeet">${meetTxt}</div>
-    <button class="dt-nextbtn" id="dtNextBtn" style="display:none;" onclick="dtGoNext()">${dtIndex+1<dtPairs.length?'المواجهة التالية ▶':'عرض الملخص 🏁'}</button>
-    <button class="dt-skip" onclick="dtSkipAll()">تخطي وعرض الكل ⏭</button>`;
-  const dot = document.getElementById('dtDot'+dtIndex); if(dot) dot.classList.add('active');
-
-  setTimeout(()=>{
-    playCardFlip(0); playCardFlip(.12);
-    document.getElementById('dtCard1').classList.add('flipped');
-    document.getElementById('dtCard2').classList.add('flipped');
-    document.getElementById('dtMeet').style.opacity = '1';
-    setTimeout(()=>{ isBye?null:playDing(0); },300);
-    if (dot){ dot.classList.remove('active'); dot.classList.add('done'); }
-    document.getElementById('dtNextBtn').style.display='inline-block';
-  }, 550);
-}
-window.dtGoNext = ()=>{ dtIndex++; revealNextPair(); };
-window.dtSkipAll = ()=>{ clearTimeout(dtAutoTimer); dtIndex = dtPairs.length; showDtSummary(); };
-
-function showDtSummary(){
-  document.getElementById('dtSub').textContent = 'اكتملت القرعة!';
-  const stage = document.getElementById('dtStage');
-  playCheer(0);
-  stage.innerHTML = `<div class="dt-summary">
-    <div class="dt-summary-title">🏆 القرعة النهائية</div>
-    ${dtPairs.map(([p1,p2])=>`<div class="dt-sum-row">
-      <div class="dt-sum-p"><img src="${playersData[p1]||AVATAR_PH}" onerror="this.src='${AVATAR_PH}'"><div>${p1}</div></div>
-      <div class="dt-sum-vs">${p2?'VS':'☕'}</div>
-      <div class="dt-sum-p">${p2?`<img src="${playersData[p2]||AVATAR_PH}" onerror="this.src='${AVATAR_PH}'"><div>${p2}</div>`:'<div style="font-size:1.6rem;">☕</div><div>راحة</div>'}</div>
-    </div>`).join('')}
-    <button class="btn btn-s" style="margin-top:10px;" onclick="confirmDrawTheater()">اعتماد القرعة وحفظها ✅</button>
-    <button class="btn" style="background:rgba(255,255,255,.06);color:var(--muted);" onclick="closeDrawTheater()">إغلاق بدون حفظ</button>
-  </div>`;
-  for(let i=0;i<dtPairs.length;i++){ const d=document.getElementById('dtDot'+i); if(d){d.classList.add('done');d.classList.remove('active');} }
-}
-
-window.confirmDrawTheater = async () => {
-  if (!currentDrawResult?.length) return;
-  await Promise.all(currentDrawResult.map(pair => {
-    if (pair[1]) {
-      return addDoc(collection(db, 'past_matchups'), { pair: pk(pair[0], pair[1]), timestamp: new Date() });
-    } else {
-      return addDoc(collection(db, 'past_matchups'), { pair: `${pair[0]}::BYE`, timestamp: new Date() });
-    }
-  }));
-  showToast('تم الحفظ ✅');
-  closeDrawTheater();
-  selectedForDraw = []; renderDrawSelection();
-  currentDrawResult = [];
-};
-// ===== ROUNDS =====
-window.saveRound=async()=>{
-  const name=document.getElementById('roundName').value.trim();
-  const date=document.getElementById('roundDate').value;
-  if(!name||!date)return showToast('أكمل البيانات');
-  await addDoc(collection(db,'rounds'),{name,startDate:date,active:true,createdAt:new Date().toISOString()});
-  closeModal('roundModal');document.getElementById('roundName').value='';showToast('تم إنشاء الجولة ✅');
-};
-function renderRounds(){
-  const c=document.getElementById('roundsList');if(!c)return;
-  if(!cachedRounds.length){c.innerHTML=`<div style="color:var(--muted);font-size:.8rem;text-align:center;padding:15px;">لا توجد جولات — أضف جولة جديدة</div>`;return;}
-  c.innerHTML=cachedRounds.sort((a,b)=>new Date(b.startDate)-new Date(a.startDate)).map(r=>`
-    <div class="round-card ${r.active?'arc':''}">
-      <div class="round-hdr"><div class="round-ttl">🏟️ ${r.name}</div><span class="${r.active?'rs-act':'rs-cls'}">${r.active?'نشطة':'منتهية'}</span></div>
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <span style="font-size:.7rem;color:var(--muted);">البداية: ${r.startDate}</span>
-        ${r.active?`<button onclick="closeRound('${r.id}')" style="background:rgba(255,77,109,.1);color:var(--danger);border:1px solid rgba(255,77,109,.2);border-radius:8px;padding:4px 10px;font-size:.65rem;cursor:pointer;font-family:'Cairo';font-weight:700;">إنهاء</button>`:''}
-      </div>
-    </div>`).join('');
-}
-window.closeRound=async(id)=>{if(!confirm('إنهاء الجولة؟'))return;await updateDoc(doc(db,'rounds',id),{active:false});showToast('تم إنهاء الجولة ✅');};
-
-// ===== PLAYERS MANAGEMENT =====
-function renderPlayersList(){
-  const c=document.getElementById('playersList');if(!c)return;
-  const names=Object.keys(playersData).sort();
-  if(!names.length){c.innerHTML=`<div style="color:var(--muted);font-size:.8rem;text-align:center;padding:15px;">لا يوجد لاعبون</div>`;return;}
-  c.innerHTML=names.map(n=>`<div class="ri">
-    <div style="display:flex;align-items:center;gap:10px;">
-      <img src="${playersData[n]||AVATAR_PH}" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.08);" onerror="this.src='${AVATAR_PH}'">
-      <div class="rii">${n}</div>
-    </div>
-    <button class="delbtn" onclick="deletePlayer('${n}')">🗑️</button>
-  </div>`).join('');
-}
-window.saveNewPlayer=async()=>{
-  const name=document.getElementById('npName').value.trim();
-  const img=document.getElementById('npImg').value.trim();
-  if(!name)return showToast('أدخل اسم اللاعب');
-  if(playersData[name]!==undefined)return showToast('اللاعب موجود مسبقاً');
-  await addDoc(collection(db,'players'),{name,imageUrl:img||''});
-  document.getElementById('npName').value='';document.getElementById('npImg').value='';
-  closeModal('addPlayerModal');showToast('تم إضافة اللاعب ✅');
-};
-window.deletePlayer=async(name)=>{
-  if(!confirm(`حذف اللاعب ${name}؟`))return;
-  const id=playersDoc[name];if(!id)return;
-  await deleteDoc(doc(db,'players',id));showToast('تم الحذف ✅');
-};
-
-// ===== SESSION =====
-window.startSession=()=>{
-  const today=new Date().toISOString().split('T')[0];
-  document.getElementById('gameDate').value=today;
-  document.getElementById('bulkDate').value=today;
-  document.getElementById('sessionBanner').innerHTML=`
-    <div class="sessb"><div class="sdot"></div>
-    <div><div style="font-size:.85rem;font-weight:900;color:var(--success);">جلسة نشطة</div>
-    <div style="font-size:.68rem;color:var(--muted);">التاريخ: ${today} ✅</div></div></div>`;
-};
-
-// ===== BULK =====
-function renderBulkGrid(){
-  const g=document.getElementById('bulkGrid');if(!g)return;
-  const names=Object.keys(playersData).sort();
-  g.innerHTML=names.map(n=>`<div class="bulk-row">
-    <div class="bulk-name">${n}</div>
-    <input type="number" id="bw_${n.replace(/\s/g,'_')}" placeholder="فوز" min="0">
-    <input type="number" id="bl_${n.replace(/\s/g,'_')}" placeholder="خسارة" min="0">
-  </div>`).join('');
-}
-window.saveBulk=async()=>{
-  const date=document.getElementById('bulkDate').value;
-  if(!date)return showToast('حدد التاريخ أولاً');
-  const names=Object.keys(playersData).sort();
-  let saved=0,winners=[];
-  for(const n of names){
-    const wE=document.getElementById('bw_'+n.replace(/\s/g,'_'));
-    const lE=document.getElementById('bl_'+n.replace(/\s/g,'_'));
-    const w=parseInt(wE?.value)||0,l=parseInt(lE?.value)||0;
-    if(w>0||l>0){await addDoc(collection(db,'game_records'),{name:n,date,win:w,loss:l,diff:w-l,total:w+l});saved++;if(w>l)winners.push(n);}
-  }
-  if(saved===0)return showToast('لم تدخل أي بيانات');
-  if(winners.length===1)confetti(winners[0]);else showToast(`تم حفظ ${saved} نتيجة ✅`);
-  renderBulkGrid();
-};
-
-// ===== SINGLE RECORD =====
-window.addRecord=async()=>{
-  const name=document.getElementById('playerSelect').value;
-  const date=document.getElementById('gameDate').value;
-  const win=parseInt(document.getElementById('winInp').value)||0;
-  const loss=parseInt(document.getElementById('lossInp').value)||0;
-  if(!name||!date)return showToast('أكمل البيانات');
-  await addDoc(collection(db,'game_records'),{name,date,win,loss,diff:win-loss,total:win+loss});
-  document.getElementById('winInp').value='';document.getElementById('lossInp').value='';
-  if(win>loss)confetti(name);else showToast('تم الحفظ ✅');
-};
-
-// ===== DELETE =====
-function renderRecentRecords(){
-  const c=document.getElementById('recentRecordsList');if(!c)return;
-  if(!allRecords.length){c.innerHTML=`<div style="color:var(--muted);font-size:.8rem;text-align:center;padding:15px;">لا توجد نتائج</div>`;return;}
-  c.innerHTML=allRecords.map(r=>`<div class="ri">
-    <div><div class="rii">${r.name} — ${r.win} فوز / ${r.loss} خسارة</div>
-    <div class="ris">📅 ${r.date} | صافي: ${r.diff>0?'+':''}${r.diff}</div></div>
-    <button class="delbtn" onclick="delRecord('${r.id}','${r.name}')">🗑️</button>
-  </div>`).join('');
-}
-window.delRecord=async(id,name)=>{if(!confirm(`حذف نتيجة ${name}؟`))return;await deleteDoc(doc(db,'game_records',id));showToast('تم الحذف ✅');};
-
-// ===== SETTINGS =====
-window.resetMatchups=async()=>{
-  if(confirm('مسح ذاكرة القرعة كاملاً؟')){
-    const snap=await getDocs(collection(db,'past_matchups'));
-    const batch=writeBatch(db);snap.forEach(d=>batch.delete(d.ref));
-    await batch.commit();showToast('تم التصفير ✅');
-  }
-};
-window.requestAdmin=(el)=>{
-  if(isAdmin){switchTab('page-admin',el);return;}
-  const p=prompt('كلمة المرور:');
-  if(p==='314630'){isAdmin=true;switchTab('page-admin',el);}
-};
+boot();
 </script>
 </body>
 </html>
